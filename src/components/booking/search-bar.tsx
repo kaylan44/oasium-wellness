@@ -3,12 +3,12 @@ import type { Activity } from "@/features/catalogue/queries";
 import { timesOfDay, type BookingSearch } from "@/features/search/params";
 import { DateField } from "./date-field";
 
-type Props = { activities: Activity[]; search?: BookingSearch; className?: string };
+type Props = { activities: Activity[]; horizonDays: number; search?: BookingSearch; className?: string };
 
 const cell = "border-taupe/60 border-b px-5 pt-3 pb-2 md:border-r md:border-b-0";
 const control = "text-espresso -mx-1 block min-h-10 w-full cursor-pointer bg-transparent px-1 text-base";
 
-export function SearchBar({ activities, search = {}, className = "" }: Props) {
+export function SearchBar({ activities, horizonDays, search = {}, className = "" }: Props) {
   const groups = [
     { label: "Group classes", items: activities.filter((item) => item.format === "group") },
     { label: "Individual sessions", items: activities.filter((item) => item.format === "individual") },
@@ -42,7 +42,13 @@ export function SearchBar({ activities, search = {}, className = "" }: Props) {
         <label htmlFor="search-date" className="text-mushroom-dark block text-sm">
           Date
         </label>
-        <DateField id="search-date" name="date" defaultValue={search.date} className={control} />
+        <DateField
+          horizonDays={horizonDays}
+          id="search-date"
+          name="date"
+          defaultValue={search.date}
+          className={control}
+        />
       </div>
       <div className={cell}>
         <label htmlFor="search-time" className="text-mushroom-dark block text-sm">

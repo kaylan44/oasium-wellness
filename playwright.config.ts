@@ -5,7 +5,7 @@ export default defineConfig({
   testDir: "tests/e2e",
   globalTeardown: "./tests/e2e/teardown.ts",
   fullyParallel: true,
-  workers: 3,
+  workers: 4,
   timeout: 30_000,
   // The hosted database is a network away.
   expect: { timeout: 10_000 },

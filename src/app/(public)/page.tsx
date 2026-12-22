@@ -7,8 +7,8 @@ import { Monogram } from "@/components/public/monogram";
 import { PhotoFrame } from "@/components/public/photo-frame";
 import { SessionList, SessionListFallback } from "@/components/public/session-list";
 import { ButtonLink } from "@/components/ui/button-link";
-import { getActivities, getCategories, getRetreats, getStaff } from "@/features/catalogue/queries";
-import { formatDateRange, formatPrice } from "@/lib/format";
+import { getActivities, getCategories, getRetreats, getStaff, getStudio } from "@/features/catalogue/queries";
+import { formatDateRange, formatOpeningHours, formatPrice } from "@/lib/format";
 import { photoFor, photos } from "@/lib/photos";
 
 const testimonials = [
@@ -26,11 +26,12 @@ const testimonials = [
 const categorySpans = ["md:col-span-7", "md:col-span-5", "md:col-span-4", "md:col-span-4", "md:col-span-4"];
 
 export default async function HomePage() {
-  const [activities, categories, staff, retreats] = await Promise.all([
+  const [activities, categories, staff, retreats, studio] = await Promise.all([
     getActivities(),
     getCategories(),
     getStaff(),
     getRetreats(),
+    getStudio(),
   ]);
 
   return (
@@ -52,7 +53,7 @@ export default async function HomePage() {
             Movement, mindfulness and restoration in a small studio in Bali. Come as you are, and leave a
             little lighter.
           </p>
-          <SearchBar activities={activities} className="mt-10" />
+          <SearchBar activities={activities} horizonDays={studio.horizon_days} className="mt-10" />
           <Link href="/activities" className="mt-5 self-start py-2 text-sm underline underline-offset-4">
             Or explore all experiences first
           </Link>
@@ -196,9 +197,12 @@ export default async function HomePage() {
           <div>
             <h2 className="text-title">Find your way here</h2>
             <p className="text-cocoa mt-4 leading-relaxed">
-              Jalan Sungai Tenang 8, Ubud, Bali (fictional address)
-              <br />
-              Open every day, from 7:00 in the week and 8:00 on Sunday
+              {studio.address}
+              {formatOpeningHours(studio.hours).map((line) => (
+                <span key={line} className="block">
+                  {line}
+                </span>
+              ))}
             </p>
           </div>
           <ButtonLink href="/contact">Plan your visit</ButtonLink>

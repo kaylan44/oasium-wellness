@@ -1,11 +1,14 @@
 import { expect, it } from "vitest";
 import { guestSchema } from "@/features/bookings/schema";
 import { calendarWindow, parseSearch, searchHref, startsDuring } from "@/features/search/params";
+import { calendarHref, calendarRange, parseCalendar } from "@/features/admin/calendar";
+import { euros, wordList } from "@/lib/forms";
 import { isAuthorizedCron } from "@/lib/cron";
 import {
   addDays,
   formatDateRange,
   formatDay,
+  formatOpeningHours,
   formatPrice,
   formatTime,
   isDate,
@@ -76,8 +79,34 @@ it("matches parts of the day in studio time", () => {
 
 it("keeps the calendar in stable seven-day windows from today", () => {
   const today = "2026-12-23";
-  expect(calendarWindow({}, today)).toMatchObject({ previous: null, next: "2026-12-30" });
-  expect(calendarWindow({ date: "2026-12-29" }, today).days[0]).toBe("2026-12-23");
-  expect(calendarWindow({ date: "2026-12-30" }, today)).toMatchObject({ previous: "2026-12-23" });
-  expect(calendarWindow({ date: "2030-01-01" }, today).next).toBeNull();
+  expect(calendarWindow({}, today, 60)).toMatchObject({ previous: null, next: "2026-12-30" });
+  expect(calendarWindow({ date: "2026-12-29" }, today, 60).days[0]).toBe("2026-12-23");
+  expect(calendarWindow({ date: "2026-12-30" }, today, 60)).toMatchObject({ previous: "2026-12-23" });
+  expect(calendarWindow({ date: "2030-01-01" }, today, 60).next).toBeNull();
+});
+
+it("shows whole weeks in the admin calendar", () => {
+  const week = calendarRange({ view: "week", date: "2026-12-27" }); // A Sunday.
+  expect([week.days[0], week.days.at(-1), week.next]).toEqual(["2026-12-21", "2026-12-27", "2027-01-03"]);
+  const month = calendarRange({ view: "month", date: "2027-01-31" });
+  expect([month.days[0], month.days.at(-1)]).toEqual(["2026-12-28", "2027-01-31"]);
+  expect([month.previous, month.next]).toEqual(["2026-12-01", "2027-02-01"]);
+  const parsed = parseCalendar({ view: "year", date: "x", staff: "'; drop", kind: "toString" }, "2026-12-22");
+  expect(calendarHref(parsed)).toBe("/admin/calendar?view=week&date=2026-12-22");
+});
+
+it("reads amounts and lists as people type them", () => {
+  expect(euros.parse("18,50")).toBe(1850);
+  expect(euros.parse(" 19.99 ")).toBe(1999);
+  for (const value of ["-1", "1e3", "", "10001", "1.234"]) expect(euros.safeParse(value).success).toBe(false);
+  expect(wordList.parse(" Yin, ,Hatha, Yin")).toEqual(["Yin", "Hatha"]);
+});
+
+it("groups days with the same opening hours", () => {
+  const day = (weekday: number, opens = "07:00:00") => ({ weekday, opens, closes: "20:00:00" });
+  expect(formatOpeningHours([day(1), day(2), day(4), day(0, "08:00:00")])).toEqual([
+    "Monday to Tuesday, 07:00 to 20:00",
+    "Thursday, 07:00 to 20:00",
+    "Sunday, 08:00 to 20:00",
+  ]);
 });

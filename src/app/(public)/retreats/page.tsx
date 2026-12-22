@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PhotoFrame } from "@/components/public/photo-frame";
+import { ButtonLink } from "@/components/ui/button-link";
 import { getRetreats } from "@/features/catalogue/queries";
 import { formatDateRange, formatPrice, plural } from "@/lib/format";
 import { photoFor } from "@/lib/photos";
@@ -48,6 +49,17 @@ export default async function RetreatsPage() {
           </li>
         ))}
       </ul>
+      <section className="bg-sand mt-24 flex flex-col gap-8 p-8 md:flex-row md:items-end md:justify-between md:p-14">
+        <div>
+          <h2 className="text-title">A retreat of your own</h2>
+          <p className="text-cocoa mt-4 max-w-lg leading-relaxed">
+            Bring your group, your dates and your ideas. We prepare a programme around them.
+          </p>
+        </div>
+        <ButtonLink href="/retreats/request" className="shrink-0">
+          Request a custom retreat
+        </ButtonLink>
+      </section>
     </div>
   );
 }

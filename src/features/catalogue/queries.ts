@@ -151,3 +151,28 @@ export async function getRetreats() {
       .sort((a, b) => a.starts_on.localeCompare(b.starts_on)),
   }));
 }
+
+const studio = z.object({
+  name: z.string(),
+  address: z.string(),
+  phone: z.string(),
+  email: z.string(),
+  lead_time_minutes: z.number(),
+  horizon_days: z.number(),
+  buffer_minutes: z.number(),
+  cancellation_policy: z.string(),
+});
+const openingDay = z.object({ weekday: z.number(), opens: z.string(), closes: z.string() });
+
+/** Studio details, booking rules and opening hours, as set in the admin. */
+export async function getStudio() {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(CATALOGUE_TAG);
+  const db = createServerClient();
+  const [settings, hours] = await Promise.all([
+    load("the studio", studio, db.from("studio_settings").select("*").single()),
+    load("opening hours", z.array(openingDay), db.from("opening_hours").select("*").order("weekday")),
+  ]);
+  return { ...settings, hours };
+}

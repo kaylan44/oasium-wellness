@@ -288,7 +288,7 @@ Prefer deactivation over deletion. An activity, staff member or session linked t
 
 # 6. Technical architecture
 
-- **Frontend:** Next.js (App Router), React, TypeScript strict, Tailwind CSS, shadcn/ui where useful, React Hook Form, Zod, FullCalendar or equivalent.
+- **Frontend:** Next.js (App Router), React, TypeScript strict, Tailwind CSS, shadcn/ui where useful, React Hook Form (checkout), Zod. The calendars are built in-house, without a calendar library.
 - **Backend:** Supabase PostgreSQL, with PostgreSQL functions for critical booking operations.
 - **Development:** hosted Supabase project, no Docker. Database tests run on an embedded PostgreSQL (PGlite) and never touch the hosted data.
 - **Deployment:** Vercel and Supabase, source on GitHub.

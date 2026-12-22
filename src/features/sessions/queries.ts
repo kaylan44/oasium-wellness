@@ -65,10 +65,11 @@ export async function getBookableSession(id: string): Promise<UpcomingSession | 
     .from("class_session_overview")
     .select(
       `id, starts_at, ends_at, price_cents, remaining,
-       activity:activities!inner(slug, name), staff:staff_profiles!inner(slug, name)`,
+       activity:activities!inner(slug, name, active), staff:staff_profiles!inner(slug, name)`,
     )
     .eq("id", id)
     .eq("status", "scheduled")
+    .eq("activity.active", true)
     .gt("starts_at", new Date().toISOString())
     .maybeSingle();
   if (error) throw new Error(`Loading the class failed: ${error.message}`);

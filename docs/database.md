@@ -282,6 +282,19 @@ Ces trois tables sont autonomes :
 - `opening_hours` contient une ligne par jour ouvert. Un jour sans ligne est un jour de fermeture.
 - `rate_limit_events` compte les écritures récentes, pour limiter les abus (`consume_quota`).
 
+## Vues lues par l'admin
+
+L'admin est ouvert à tous : il ne lit jamais la table `customers` directement, mais des vues qui masquent déjà ce que les visiteurs ont saisi (`M••• D•••`, `m•••@•••`). Une recherche porte donc sur les valeurs masquées et ne peut rien révéler.
+
+| Vue | Contenu |
+| --- | --- |
+| `booking_overview` | Places en cours collectif et séances individuelles dans une seule liste, avec client masqué et paiement |
+| `customer_overview` | Clients masqués, avec nombre de réservations, montant payé et dernière visite |
+| `retreat_request_overview` | Demandes de retraite, notes des visiteurs masquées |
+| `calendar_entries` | Tout ce qui occupe l'équipe : cours, séances, retraites, absences ; signale ce qui sort des horaires de travail |
+
+Les modifications passent par des fonctions transactionnelles (`save_class_session`, `save_activity`, `save_staff`, `save_retreat`, `add_time_off`…). Elles refusent, par exemple, de retirer une qualification ou d'ajouter une absence à quelqu'un qui a encore un cours prévu.
+
 ## Règles garanties par la base
 
 - **Capacité des cours** : le trigger `check_class_capacity` verrouille la ligne de `class_sessions` (`for update`). Les réservations simultanées de la dernière place passent donc l'une après l'autre, et la suivante échoue avec `SESSION_FULL`. `check_session_update` interdit de réduire la capacité sous le nombre de réservations.

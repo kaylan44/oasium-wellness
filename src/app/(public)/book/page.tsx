@@ -7,7 +7,7 @@ import { SearchBar } from "@/components/booking/search-bar";
 import { SlotLinks } from "@/components/booking/slot-links";
 import { FilterLink } from "@/components/public/filter-link";
 import { SessionList, SessionListFallback } from "@/components/public/session-list";
-import { getActivities, type Activity } from "@/features/catalogue/queries";
+import { getActivities, getStudio, type Activity } from "@/features/catalogue/queries";
 import { parseSearch, searchHref, startsDuring, type BookingSearch } from "@/features/search/params";
 import { getAvailability } from "@/features/sessions/queries";
 import { formatLongDate, formatPrice, formatShortDate, studioDay } from "@/lib/format";
@@ -22,7 +22,7 @@ const linkClass = "text-clay-dark inline-block py-2 underline underline-offset-4
 
 async function Results({ searchParams }: Pick<Props, "searchParams">) {
   await connection();
-  const [params, activities] = await Promise.all([searchParams, getActivities()]);
+  const [params, activities, studio] = await Promise.all([searchParams, getActivities(), getStudio()]);
   const today = studioDay(new Date());
   const parsed = parseSearch(params, today);
   const selected = activities.find((item) => item.slug === parsed.activity);
@@ -32,7 +32,7 @@ async function Results({ searchParams }: Pick<Props, "searchParams">) {
 
   return (
     <>
-      <SearchBar key={key} activities={activities} search={search} />
+      <SearchBar key={key} activities={activities} horizonDays={studio.horizon_days} search={search} />
       <h2 className="text-title mt-16">
         {selected?.name ?? "All sessions"}
         {search.date && (
@@ -62,7 +62,12 @@ async function Results({ searchParams }: Pick<Props, "searchParams">) {
                 empty={<NothingFound search={search} />}
               />
             ) : (
-              <ClassCalendar search={search} today={today} empty={<NothingFound search={search} />} />
+              <ClassCalendar
+                search={search}
+                today={today}
+                horizonDays={studio.horizon_days}
+                empty={<NothingFound search={search} />}
+              />
             )}
           </Suspense>
         </section>
@@ -172,14 +177,14 @@ function ActivityLinks({ activities }: { activities: Activity[] }) {
 }
 
 export default async function BookPage({ searchParams }: Props) {
-  const activities = await getActivities();
+  const [activities, studio] = await Promise.all([getActivities(), getStudio()]);
   return (
     <div className="shell py-16 md:py-20">
       <h1 className="text-title">Book a session</h1>
       <p className="text-mushroom-dark mt-4 mb-10 leading-relaxed">
         Payment is simulated, and all times are Bali time.
       </p>
-      <Suspense fallback={<SearchBar activities={activities} />}>
+      <Suspense fallback={<SearchBar activities={activities} horizonDays={studio.horizon_days} />}>
         <Results searchParams={searchParams} />
       </Suspense>
     </div>

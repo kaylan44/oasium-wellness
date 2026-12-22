@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { ProsePage } from "@/components/public/prose-page";
+import { getStudio } from "@/features/catalogue/queries";
 
 export const metadata: Metadata = { title: "Cancellation Policy" };
 
-export default function CancellationPage() {
+export default async function CancellationPage() {
+  const { cancellation_policy } = await getStudio();
   return (
     <ProsePage
       title="Cancellation Policy"
@@ -11,7 +13,7 @@ export default function CancellationPage() {
       sections={[
         {
           title: "Classes and individual sessions",
-          text: "Cancel free of charge up to 12 hours before the start by contacting the studio. The place is then offered to someone else.",
+          text: cancellation_policy,
         },
         {
           title: "Late arrival",

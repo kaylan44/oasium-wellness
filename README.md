@@ -4,7 +4,8 @@ Website and booking platform for a fictional wellness studio in Bali. Portfolio 
 payment, and an admin demo open to everyone. The full scope is in
 [docs/oasium-wellness-claude-code-prompt.md](docs/oasium-wellness-claude-code-prompt.md).
 
-**Status:** the public website and guest booking (search, class calendar, checkout) work on real data. The retreat request form and the full admin come next.
+**Status:** V1 works on real data: public website, guest booking (search, class calendar, checkout), retreat requests
+and the full admin (bookings, calendar, activities, staff, customers, retreats, settings). Not deployed yet.
 
 ## Setup
 
@@ -12,8 +13,8 @@ Requires Node 22+, pnpm, the Supabase CLI and a hosted Supabase project. Docker 
 
 1. Install: `pnpm install`
 2. Copy `.env.example` to `.env.local` and fill it in.
-3. Connect the database: `supabase login`, then `supabase link --project-ref <ref>`
-4. Create the tables and demo data: `supabase db push --remote --include-seed` (without `--remote`, the CLI targets a local stack)
+3. Connect the CLI: `supabase login`. The project ref is the first part of `SUPABASE_URL`.
+4. Create the tables and demo data: `supabase db push --remote=<ref> --include-seed`. Name the project explicitly: without `--remote` the CLI targets a local stack, and a saved link can point to another project.
 5. Start: `pnpm dev`, then open http://localhost:3000/admin to check the connection.
 
 ## Commands
@@ -33,6 +34,8 @@ Requires Node 22+, pnpm, the Supabase CLI and a hosted Supabase project. Docker 
 - **Database access is server only.** RLS is enabled without policies and public roles have no privileges.
 - **Booking rules live in PostgreSQL** (`supabase/migrations`): capacity, qualifications and staff conflicts hold
   whatever the caller.
+- **The admin is open to everyone, on purpose.** Names, emails and notes typed by visitors are masked by the
+  database views it reads, so no page and no search can reveal them. Writes are rate-limited.
 - **The demo resets every night** at 02:00 Bali time (18:00 UTC) through `/api/cron/reset-demo`.
 
 Database diagram: see [docs/database.md](docs/database.md) (in French).

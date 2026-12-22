@@ -6,7 +6,7 @@ import { createServerClient } from "@/lib/supabase/server";
 const HOUR = 3600;
 
 /** False once this visitor, or the whole demo, has written too much. Stores no IP address, only a keyed hash. */
-export async function allowWrite(action: string) {
+export async function allowWrite(action: string, perHour = 20, perDay = 400) {
   const forwarded = (await headers()).get("x-forwarded-for")?.split(",")[0].trim() ?? "local";
   const visitor = createHmac("sha256", process.env.CRON_SECRET ?? "development")
     .update(forwarded)
@@ -23,8 +23,8 @@ export async function allowWrite(action: string) {
     return data === true;
   };
   const allowed = await Promise.all([
-    consume(`${action}:${visitor}`, 20, HOUR),
-    consume(`${action}:all`, 400, 24 * HOUR),
+    consume(`${action}:${visitor}`, perHour, HOUR),
+    consume(`${action}:all`, perDay, 24 * HOUR),
   ]);
   return allowed.every(Boolean);
 }

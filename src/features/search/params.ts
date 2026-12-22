@@ -42,20 +42,18 @@ export function searchHref({ activity, date, time, from, view }: BookingSearch) 
 }
 
 const WINDOW = 7;
-/** Same limit as the database setting for individual sessions. */
-export const HORIZON_DAYS = 60;
 
 /**
  * The seven days the calendar shows. Windows are counted from today, so picking
  * a day inside the current one never moves the others.
  */
-export function calendarWindow({ date, from }: BookingSearch, today: string) {
+export function calendarWindow({ date, from }: BookingSearch, today: string, horizonDays: number) {
   const wanted = Math.round((Date.parse(date ?? from ?? today) - Date.parse(today)) / 86_400_000);
-  const start = Math.floor(Math.min(Math.max(wanted, 0), HORIZON_DAYS) / WINDOW) * WINDOW;
+  const start = Math.floor(Math.min(Math.max(wanted, 0), horizonDays) / WINDOW) * WINDOW;
   return {
     days: Array.from({ length: WINDOW }, (_, offset) => addDays(today, start + offset)),
     previous: start > 0 ? addDays(today, start - WINDOW) : null,
-    next: start + WINDOW <= HORIZON_DAYS ? addDays(today, start + WINDOW) : null,
+    next: start + WINDOW <= horizonDays ? addDays(today, start + WINDOW) : null,
   };
 }
 

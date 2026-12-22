@@ -9,14 +9,14 @@ import {
 import { getUpcomingSessions, type UpcomingSession } from "@/features/sessions/queries";
 import { formatDateRange, formatLongDate, formatTime, plural, studioDay } from "@/lib/format";
 
-type Props = { search: BookingSearch; today: string; empty: React.ReactNode };
+type Props = { search: BookingSearch; today: string; horizonDays: number; empty: React.ReactNode };
 
 /**
  * Seven days of classes, one column per day and one band per part of the day.
  * Small screens show one day at a time, chosen from the strip above.
  */
-export async function ClassCalendar({ search, today, empty }: Props) {
-  const { days, previous, next } = calendarWindow(search, today);
+export async function ClassCalendar({ search, today, horizonDays, empty }: Props) {
+  const { days, previous, next } = calendarWindow(search, today, horizonDays);
   const sessions = await getUpcomingSessions({
     activity: search.activity,
     time: search.time,

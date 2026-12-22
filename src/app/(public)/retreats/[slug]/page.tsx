@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PhotoFrame } from "@/components/public/photo-frame";
+import { ButtonLink } from "@/components/ui/button-link";
 import { getRetreats } from "@/features/catalogue/queries";
 import { formatDateRange, formatPrice, plural } from "@/lib/format";
 import { photoFor } from "@/lib/photos";
@@ -95,6 +96,15 @@ export default async function RetreatPage({ params }: Props) {
             <dt className="text-cocoa text-sm">Included activities</dt>
             <dd className="mt-1">
               <Links base="/activities" items={retreat.activities} />
+            </dd>
+          </div>
+          <div>
+            <dt className="sr-only">Next step</dt>
+            <dd>
+              <ButtonLink href={`/retreats/request?program=${retreat.slug}`} className="w-full">
+                Enquire about this retreat
+              </ButtonLink>
+              <p className="text-cocoa mt-3 text-sm">An enquiry is not a booking.</p>
             </dd>
           </div>
         </dl>
