@@ -1,3 +1,5 @@
+import { revalidateTag } from "next/cache";
+import { CATALOGUE_TAG } from "@/features/catalogue/queries";
 import { isAuthorizedCron } from "@/lib/cron";
 import { createServerClient } from "@/lib/supabase/server";
 
@@ -11,5 +13,6 @@ export async function GET(request: Request) {
     console.error("Demo reset failed", error);
     return Response.json({ error: "Reset failed" }, { status: 500 });
   }
+  revalidateTag(CATALOGUE_TAG, { expire: 0 });
   return Response.json({ ok: true });
 }

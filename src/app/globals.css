@@ -65,10 +65,3 @@
   margin-inline: auto;
   padding-inline: clamp(1.25rem, 4vw, 3.5rem);
 }
-
-/* Late daylight on a plaster wall. Stands in until photography is added. */
-@utility plaster {
-  background:
-    radial-gradient(90% 70% at 85% 0%, rgb(230 221 211 / 0.38), transparent 62%),
-    linear-gradient(160deg, #6b574b, var(--color-cocoa) 45%, #43352d);
-}

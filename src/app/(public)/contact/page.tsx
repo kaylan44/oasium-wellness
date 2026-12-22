@@ -16,7 +16,8 @@ export default function ContactPage() {
     <section className="shell grid gap-14 py-20 md:grid-cols-2 md:py-28">
       <div>
         <h1 className="text-display">
-          Come and <span className="whitespace-nowrap">see us</span>
+          <span className="whitespace-nowrap">Come and</span>{" "}
+          <span className="whitespace-nowrap">see us</span>
         </h1>
         <p className="text-mushroom-dark mt-8 max-w-md leading-relaxed">
           Oasium is a fictional studio, so these details are placeholders. All times are Bali time (UTC+8).

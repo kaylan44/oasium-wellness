@@ -4,7 +4,7 @@ Website and booking platform for a fictional wellness studio in Bali. Portfolio 
 payment, and an admin demo open to everyone. The full scope is in
 [docs/oasium-wellness-claude-code-prompt.md](docs/oasium-wellness-claude-code-prompt.md).
 
-**Status:** foundation and database are in place. Public catalogue, booking and the full admin come next.
+**Status:** the public website runs on real data. Booking, the retreat request form and the full admin come next.
 
 ## Setup
 
@@ -22,12 +22,16 @@ Requires Node 22+, pnpm, the Supabase CLI and a hosted Supabase project. Docker 
 | ------------------------------------------- | -------------------------------------------------------------------------- |
 | `pnpm dev`                                  | Development server                                                         |
 | `pnpm test`                                 | Tests. Database tests use an embedded PostgreSQL, never the hosted project |
+| `pnpm check:concurrency`                    | Simultaneous bookings on the hosted demo, then a full demo reset           |
 | `pnpm lint`, `pnpm typecheck`, `pnpm build` | Checks                                                                     |
 | `pnpm format`                               | Formatting                                                                 |
 
 ## How it works
 
+- **Building needs the database:** catalogue pages are prerendered, so the Supabase variables must be set.
 - **Database access is server only.** RLS is enabled without policies and public roles have no privileges.
 - **Booking rules live in PostgreSQL** (`supabase/migrations`): capacity, qualifications and staff conflicts hold
   whatever the caller.
 - **The demo resets every night** at 02:00 Bali time (18:00 UTC) through `/api/cron/reset-demo`.
+
+Photographs: see [docs/photo-credits.md](docs/photo-credits.md).

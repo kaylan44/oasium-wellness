@@ -1,0 +1,53 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { PhotoFrame } from "@/components/public/photo-frame";
+import { getRetreats } from "@/features/catalogue/queries";
+import { formatDateRange, formatPrice, plural } from "@/lib/format";
+import { photoFor } from "@/lib/photos";
+
+export const metadata: Metadata = {
+  title: "Retreats",
+  description: "Small-group wellness programmes of two to five days, organised by the studio in Bali.",
+};
+
+export default async function RetreatsPage() {
+  const retreats = await getRetreats();
+  return (
+    <div className="shell py-20 md:py-28">
+      <h1 className="text-display">Retreats</h1>
+      <p className="text-mushroom-dark mt-8 max-w-xl text-lg leading-relaxed">
+        Programmes of a few days, in small groups, led by our own team. Accommodation is not included, so you
+        stay wherever feels right.
+      </p>
+      <ul className="mt-16 grid gap-20 md:gap-28">
+        {retreats.map((retreat, index) => (
+          <li key={retreat.slug}>
+            <Link
+              href={`/retreats/${retreat.slug}`}
+              className="group grid gap-8 md:grid-cols-12 md:items-center md:gap-12"
+            >
+              <PhotoFrame
+                photo={photoFor(retreat.image, retreat.slug)}
+                sizes="(min-width: 768px) 55vw, 92vw"
+                className={`aspect-[4/3] md:col-span-7 ${index % 2 ? "md:order-2" : ""}`}
+                zoom
+              />
+              <div className="md:col-span-5">
+                <h2 className="text-title">{retreat.name}</h2>
+                <p className="text-cocoa mt-4 text-lg leading-relaxed">{retreat.summary}</p>
+                <p className="mt-6 tabular-nums">
+                  {plural(retreat.duration_days, "day")}, from {formatPrice(retreat.price_cents)} per person
+                </p>
+                <p className="text-mushroom-dark mt-1 tabular-nums">
+                  {retreat.sessions[0]
+                    ? `Next: ${formatDateRange(retreat.sessions[0].starts_on, retreat.sessions[0].ends_on)}`
+                    : "New dates soon"}
+                </p>
+              </div>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}

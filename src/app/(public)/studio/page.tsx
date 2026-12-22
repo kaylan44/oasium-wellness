@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { PhotoFrame } from "@/components/public/photo-frame";
 import { ButtonLink } from "@/components/ui/button-link";
+import { photos } from "@/lib/photos";
 
 export const metadata: Metadata = {
   title: "The Studio",
@@ -31,6 +33,19 @@ export default function StudioPage() {
           care for the body and the mind in the same place, at the same unhurried pace.
         </p>
       </section>
+      <div className="shell grid gap-6 pb-20 md:grid-cols-12 md:pb-28">
+        <PhotoFrame
+          photo={photos.bath}
+          sizes="(min-width: 768px) 60vw, 92vw"
+          preload
+          className="aspect-[4/3] md:col-span-8 md:aspect-auto md:h-[34rem]"
+        />
+        <PhotoFrame
+          photo={photos.massage}
+          sizes="(min-width: 768px) 30vw, 92vw"
+          className="aspect-[4/3] md:col-span-4 md:mt-28 md:aspect-auto md:h-[27rem]"
+        />
+      </div>
       <section className="bg-sand">
         <div className="shell py-20 md:py-28">
           <h2 className="text-title">Three spaces, one rhythm</h2>
