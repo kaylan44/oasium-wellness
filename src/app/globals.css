@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #f4f0eb;
+  --color-cream: #faf8f5;
+  --color-sand: #e6ddd3;
+  --color-taupe: #b6a696;
+  /* Decorative or large text only: under 4.5:1 on light backgrounds. */
+  --color-mushroom: #8f7d6f;
+  --color-clay: #a77f68;
+  /* Same hues, readable at normal text size. */
+  --color-mushroom-dark: #6f5f53;
+  --color-clay-dark: #7f5742;
+  --color-cocoa: #59483f;
+  --color-espresso: #302722;
+
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+
+  --text-display: clamp(3rem, 8vw, 6.75rem);
+  --text-display--line-height: 0.98;
+  --text-title: clamp(2.125rem, 4.4vw, 3.5rem);
+  --text-title--line-height: 1.08;
+
+  --radius-soft: 3px;
+  --shadow-soft: 0 12px 32px -20px rgb(48 39 34 / 0.35);
+}
+
+@layer base {
+  html {
+    background: var(--color-ivory);
+    color: var(--color-espresso);
+    scroll-padding-top: 6rem;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-clay-dark);
+    outline-offset: 3px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-sand);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+/* Late daylight on a plaster wall. Stands in until photography is added. */
+@utility plaster {
+  background:
+    radial-gradient(90% 70% at 85% 0%, rgb(230 221 211 / 0.38), transparent 62%),
+    linear-gradient(160deg, #6b574b, var(--color-cocoa) 45%, #43352d);
+}

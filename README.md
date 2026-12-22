@@ -1,0 +1,33 @@
+# Oasium Wellness
+
+Website and booking platform for a fictional wellness studio in Bali. Portfolio project: no account, no real
+payment, and an admin demo open to everyone. The full scope is in
+[docs/oasium-wellness-claude-code-prompt.md](docs/oasium-wellness-claude-code-prompt.md).
+
+**Status:** foundation and database are in place. Public catalogue, booking and the full admin come next.
+
+## Setup
+
+Requires Node 22+, pnpm, the Supabase CLI and a hosted Supabase project. Docker is not needed.
+
+1. Install: `pnpm install`
+2. Copy `.env.example` to `.env.local` and fill it in.
+3. Connect the database: `supabase login`, then `supabase link --project-ref <ref>`
+4. Create the tables and demo data: `supabase db push --remote --include-seed` (without `--remote`, the CLI targets a local stack)
+5. Start: `pnpm dev`, then open http://localhost:3000/admin to check the connection.
+
+## Commands
+
+| Command                                     | Purpose                                                                    |
+| ------------------------------------------- | -------------------------------------------------------------------------- |
+| `pnpm dev`                                  | Development server                                                         |
+| `pnpm test`                                 | Tests. Database tests use an embedded PostgreSQL, never the hosted project |
+| `pnpm lint`, `pnpm typecheck`, `pnpm build` | Checks                                                                     |
+| `pnpm format`                               | Formatting                                                                 |
+
+## How it works
+
+- **Database access is server only.** RLS is enabled without policies and public roles have no privileges.
+- **Booking rules live in PostgreSQL** (`supabase/migrations`): capacity, qualifications and staff conflicts hold
+  whatever the caller.
+- **The demo resets every night** at 02:00 Bali time (18:00 UTC) through `/api/cron/reset-demo`.
