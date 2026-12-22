@@ -4,7 +4,7 @@ Website and booking platform for a fictional wellness studio in Bali. Portfolio 
 payment, and an admin demo open to everyone. The full scope is in
 [docs/oasium-wellness-claude-code-prompt.md](docs/oasium-wellness-claude-code-prompt.md).
 
-**Status:** the public website runs on real data. Booking, the retreat request form and the full admin come next.
+**Status:** the public website and guest booking work on real data. The retreat request form and the full admin come next.
 
 ## Setup
 
@@ -18,13 +18,14 @@ Requires Node 22+, pnpm, the Supabase CLI and a hosted Supabase project. Docker 
 
 ## Commands
 
-| Command                                     | Purpose                                                                    |
-| ------------------------------------------- | -------------------------------------------------------------------------- |
-| `pnpm dev`                                  | Development server                                                         |
-| `pnpm test`                                 | Tests. Database tests use an embedded PostgreSQL, never the hosted project |
-| `pnpm check:concurrency`                    | Simultaneous bookings on the hosted demo, then a full demo reset           |
-| `pnpm lint`, `pnpm typecheck`, `pnpm build` | Checks                                                                     |
-| `pnpm format`                               | Formatting                                                                 |
+| Command                                     | Purpose                                                                                       |
+| ------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `pnpm dev`                                  | Development server                                                                            |
+| `pnpm test`                                 | Tests. Database tests use an embedded PostgreSQL, never the hosted project                    |
+| `pnpm test:e2e`                             | Browser tests of the built app (`pnpm build` first). Books on the hosted demo, then resets it |
+| `pnpm check:concurrency`                    | Simultaneous bookings on the hosted demo, then a full demo reset                              |
+| `pnpm lint`, `pnpm typecheck`, `pnpm build` | Checks                                                                                        |
+| `pnpm format`                               | Formatting                                                                                    |
 
 ## How it works
 
@@ -33,5 +34,7 @@ Requires Node 22+, pnpm, the Supabase CLI and a hosted Supabase project. Docker 
 - **Booking rules live in PostgreSQL** (`supabase/migrations`): capacity, qualifications and staff conflicts hold
   whatever the caller.
 - **The demo resets every night** at 02:00 Bali time (18:00 UTC) through `/api/cron/reset-demo`.
+
+Database diagram: see [docs/database.md](docs/database.md) (in French).
 
 Photographs: see [docs/photo-credits.md](docs/photo-credits.md).

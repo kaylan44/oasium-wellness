@@ -47,9 +47,14 @@ export default async function HomePage() {
               Movement, mindfulness and restoration in a small studio in Bali. Come as you are, and leave a
               little lighter.
             </p>
-            <ButtonLink href="/activities" variant="light">
-              Explore experiences
-            </ButtonLink>
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <ButtonLink href="/activities" variant="light">
+                Explore experiences
+              </ButtonLink>
+              <ButtonLink href="/book" variant="outline">
+                Book a session
+              </ButtonLink>
+            </div>
           </div>
         </div>
       </section>

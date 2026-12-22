@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Suspense } from "react";
 import { ActivityGrid } from "@/components/public/activity-grid";
+import { FilterLink } from "@/components/public/filter-link";
 import { getActivities, getCategories } from "@/features/catalogue/queries";
 
 export const metadata: Metadata = {
@@ -30,16 +30,12 @@ async function Listing({ selected }: { selected?: string }) {
             const active = filter.slug === current?.slug;
             return (
               <li key={filter.name}>
-                <Link
+                <FilterLink
                   href={filter.slug ? `/activities?category=${filter.slug}` : "/activities"}
-                  aria-current={active ? "true" : undefined}
-                  scroll={false}
-                  className={`rounded-soft flex min-h-11 items-center border px-4 text-sm transition-colors ${
-                    active ? "border-espresso bg-espresso text-cream" : "border-taupe hover:bg-sand"
-                  }`}
+                  active={active}
                 >
                   {filter.name}
-                </Link>
+                </FilterLink>
               </li>
             );
           })}

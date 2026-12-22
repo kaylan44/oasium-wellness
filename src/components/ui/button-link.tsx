@@ -4,7 +4,7 @@ import type { ComponentProps } from "react";
 const variants = {
   primary: "bg-espresso text-cream hover:bg-cocoa",
   light: "bg-cream text-espresso hover:bg-sand",
-  outline: "border border-current hover:bg-espresso/5",
+  outline: "border border-current hover:bg-taupe/25",
 };
 
 type Props = ComponentProps<typeof Link> & { variant?: keyof typeof variants };

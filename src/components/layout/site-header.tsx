@@ -14,20 +14,28 @@ export function SiteHeader() {
             Oasium <span className="italic">Wellness</span>
           </span>
         </Link>
-        <nav aria-label="Main" className="hidden items-center gap-7 text-sm lg:flex">
+        <nav aria-label="Main" className="ml-auto hidden gap-7 text-sm xl:flex">
           {navigation.map((item) => (
             <Link key={item.href} href={item.href} className="hover:text-clay-dark py-3 transition-colors">
               {item.label}
             </Link>
           ))}
+        </nav>
+        <div className="flex items-center gap-3 text-sm">
+          <Link
+            href="/book"
+            className="bg-espresso text-cream hover:bg-cocoa rounded-soft hidden min-h-10 items-center px-4 transition-colors sm:flex"
+          >
+            Book a session
+          </Link>
           <Link
             href="/admin"
-            className="border-mushroom rounded-soft hover:bg-sand flex min-h-10 items-center border px-4 transition-colors"
+            className="border-mushroom rounded-soft hover:bg-sand hidden min-h-10 items-center border px-4 transition-colors md:flex"
           >
             Admin demo
           </Link>
-        </nav>
-        <MobileMenu />
+          <MobileMenu />
+        </div>
       </div>
     </header>
   );

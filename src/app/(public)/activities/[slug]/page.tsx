@@ -5,9 +5,10 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { PhotoFrame } from "@/components/public/photo-frame";
 import { SessionList, SessionListFallback } from "@/components/public/session-list";
+import { ButtonLink } from "@/components/ui/button-link";
 import { getActivities } from "@/features/catalogue/queries";
 import { getNextAvailability } from "@/features/sessions/queries";
-import { formatDay, formatPrice, formatTime } from "@/lib/format";
+import { formatLongDate, formatPrice, formatTime } from "@/lib/format";
 import { photoFor } from "@/lib/photos";
 
 type Props = PageProps<"/activities/[slug]">;
@@ -32,13 +33,18 @@ async function NextAvailability({ slug }: { slug: string }) {
   if (days.length === 0) return <p className="text-mushroom-dark">No free time in the coming week.</p>;
   return (
     <ul className="border-taupe border-t">
-      {days.map((slots) => (
-        <li key={slots[0]} className="border-taupe grid gap-3 border-b py-6 md:grid-cols-[1fr_2fr]">
-          <h3 className="text-2xl">{formatDay(slots[0])}</h3>
+      {days.map(({ date, slots }) => (
+        <li key={date} className="border-taupe grid gap-3 border-b py-6 md:grid-cols-[1fr_2fr]">
+          <h3 className="pt-1.5 text-2xl">{formatLongDate(date)}</h3>
           <ul className="grid grid-cols-[repeat(auto-fill,minmax(3.5rem,1fr))] gap-y-1 tabular-nums">
             {slots.map((slot) => (
               <li key={slot}>
-                <time dateTime={slot}>{formatTime(slot)}</time>
+                <Link
+                  href={`/book/session/${slug}/checkout?at=${encodeURIComponent(slot)}`}
+                  className="hover:text-clay-dark flex min-h-11 items-center underline underline-offset-4 transition-colors"
+                >
+                  <time dateTime={slot}>{formatTime(slot)}</time>
+                </Link>
               </li>
             ))}
           </ul>
@@ -84,6 +90,12 @@ export default async function ActivityPage({ params }: Props) {
               </div>
             ))}
           </dl>
+          <ButtonLink
+            href={isGroup ? `/book?activity=${activity.slug}` : `/book/session/${activity.slug}`}
+            className="mt-8 w-full sm:w-auto"
+          >
+            {isGroup ? "Choose a class" : "Choose a time"}
+          </ButtonLink>
           <h2 className="mt-10 text-2xl">{isGroup ? "Taught by" : "Offered by"}</h2>
           <ul className="mt-3">
             {activity.staff.map((person) => (

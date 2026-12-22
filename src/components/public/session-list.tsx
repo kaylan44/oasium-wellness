@@ -15,7 +15,7 @@ export async function SessionList({ empty, ...options }: Props) {
       {sessions.map((session) => (
         <li
           key={session.id}
-          className="border-taupe grid gap-x-6 gap-y-1 border-b py-5 md:grid-cols-[1.3fr_1.6fr_7rem] md:items-center"
+          className="border-taupe grid gap-x-6 gap-y-1 border-b py-5 md:grid-cols-[1.3fr_1.6fr_7rem_6.5rem] md:items-center"
         >
           <p>
             <time dateTime={session.starts_at}>
@@ -40,6 +40,18 @@ export async function SessionList({ empty, ...options }: Props) {
               {session.remaining === 0 ? "Fully booked" : `${plural(session.remaining, "place")} left`}
             </span>
           </p>
+          {session.remaining > 0 && (
+            <Link
+              href={`/book/class/${session.id}`}
+              className="border-mushroom rounded-soft hover:bg-espresso hover:text-cream mt-3 flex min-h-11 items-center justify-center border px-5 text-sm transition-colors md:mt-0"
+            >
+              Book
+              <span className="sr-only">
+                {" "}
+                {session.activity.name}, {formatDay(session.starts_at)} at {formatTime(session.starts_at)}
+              </span>
+            </Link>
+          )}
         </li>
       ))}
     </ul>

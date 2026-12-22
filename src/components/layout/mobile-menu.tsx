@@ -20,7 +20,7 @@ export function MobileMenu() {
   }, [open]);
 
   return (
-    <div className="lg:hidden">
+    <div className="xl:hidden">
       <button
         ref={button}
         type="button"
@@ -38,7 +38,7 @@ export function MobileMenu() {
         className="border-taupe/50 bg-ivory shadow-soft absolute inset-x-0 top-full border-y px-5 py-4"
       >
         <ul>
-          {navigation.map((item) => (
+          {[...navigation, { href: "/book", label: "Book a session" }].map((item) => (
             <li key={item.href}>
               <Link
                 href={item.href}
