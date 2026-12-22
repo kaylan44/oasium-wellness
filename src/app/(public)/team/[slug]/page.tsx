@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { Monogram } from "@/components/public/monogram";
+import { Portrait } from "@/components/public/portrait";
 import { SessionList, SessionListFallback } from "@/components/public/session-list";
 import { getStaff } from "@/features/catalogue/queries";
 
@@ -33,7 +33,12 @@ export default async function StaffPage({ params }: Props) {
   return (
     <>
       <div className="shell grid gap-12 py-14 md:grid-cols-[1fr_1.5fr] md:gap-16 md:py-20">
-        <Monogram name={person.name} className="aspect-[4/3] md:aspect-[4/5]" />
+        <Portrait
+          person={person}
+          sizes="(min-width: 768px) 40vw, 100vw"
+          className="aspect-square md:aspect-[4/5]"
+          preload
+        />
         <div className="md:pt-10">
           <h1 className="text-5xl md:text-7xl">{person.name}</h1>
           <p className="text-mushroom-dark mt-3">{person.role}</p>

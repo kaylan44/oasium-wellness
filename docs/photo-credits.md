@@ -1,8 +1,10 @@
 # Photo credits
 
-All photographs come from Unsplash and are used under the [Unsplash License](https://unsplash.com/license), which
+The photographs in `src/assets/photos` come from Unsplash and are used under the [Unsplash License](https://unsplash.com/license), which
 allows free use and modification. They were color-graded to match the palette. People shown are not affiliated with
 the project and are never presented as members of the fictional team.
+
+The six team portraits in `src/assets/team` were supplied by the project owner, for the fictional profiles.
 
 | File (`src/assets/photos`) | Source image |
 | --- | --- |

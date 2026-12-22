@@ -3,8 +3,8 @@ import Link from "next/link";
 import { Suspense } from "react";
 import logo from "@/assets/logo.png";
 import { SearchBar } from "@/components/booking/search-bar";
-import { Monogram } from "@/components/public/monogram";
 import { PhotoFrame } from "@/components/public/photo-frame";
+import { Portrait } from "@/components/public/portrait";
 import { SessionList, SessionListFallback } from "@/components/public/session-list";
 import { ButtonLink } from "@/components/ui/button-link";
 import { getActivities, getCategories, getRetreats, getStaff, getStudio } from "@/features/catalogue/queries";
@@ -143,7 +143,12 @@ export default async function HomePage() {
           {staff.slice(0, 4).map((person) => (
             <li key={person.slug}>
               <Link href={`/team/${person.slug}`} className="group block">
-                <Monogram name={person.name} className="aspect-[4/5]" />
+                <Portrait
+                  person={person}
+                  sizes="(min-width: 1024px) 25vw, 50vw"
+                  className="aspect-[4/5]"
+                  zoom
+                />
                 <h3 className="mt-4 text-2xl">{person.name}</h3>
                 <p className="text-mushroom-dark text-sm">{person.role}</p>
               </Link>

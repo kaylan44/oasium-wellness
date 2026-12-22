@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Monogram } from "@/components/public/monogram";
+import { Portrait } from "@/components/public/portrait";
 import { getStaff } from "@/features/catalogue/queries";
 
 export const metadata: Metadata = {
@@ -17,11 +17,16 @@ export default async function TeamPage() {
         Teachers, therapists and coaches who share the same unhurried way of working. Every profile here is
         fictional.
       </p>
-      <ul className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-4">
+      <ul className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-3">
         {staff.map((person) => (
           <li key={person.slug}>
             <Link href={`/team/${person.slug}`} className="group block">
-              <Monogram name={person.name} className="aspect-[4/5]" />
+              <Portrait
+                person={person}
+                sizes="(min-width: 1024px) 33vw, 50vw"
+                className="aspect-[4/5]"
+                zoom
+              />
               <h2 className="mt-4 text-2xl">{person.name}</h2>
               <p className="text-mushroom-dark mt-1 text-sm">{person.role}</p>
             </Link>

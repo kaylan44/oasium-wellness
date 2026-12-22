@@ -22,11 +22,23 @@ it("seeds a populated studio, with full and nearly full classes", async () => {
     (select count(*)::int from custom_retreat_requests) as requests`,
   );
   console.log(counts);
-  expect(counts).toMatchObject({ activities: 13, staff: 8, requests: 4 });
+  expect(counts).toMatchObject({ activities: 13, staff: 6, requests: 4 });
   expect(counts.upcoming).toBeGreaterThan(60);
   expect(counts.full_classes).toBeGreaterThan(0);
   expect(counts.nearly_full).toBeGreaterThan(0);
   expect(counts.appointments).toBeGreaterThan(5);
+});
+
+it("leaves no activity without a teacher, nor a group class without a date", async () => {
+  const row = await one<{ untaught: number; undated: number }>(
+    db,
+    `select
+    (select count(*)::int from activities a
+      where not exists (select from staff_activities where activity_id = a.id)) as untaught,
+    (select count(*)::int from activities a where format = 'group' and not exists
+      (select from class_sessions where activity_id = a.id and starts_at > now())) as undated`,
+  );
+  expect(row).toEqual({ untaught: 0, undated: 0 });
 });
 
 it("gives every booking exactly one payment, and none in the future", async () => {

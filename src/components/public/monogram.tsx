@@ -1,4 +1,4 @@
-/** Stands in for portraits: the team is fictional, so no real face is used. */
+/** Initials, for team members without a portrait. */
 export function Monogram({ name, className = "" }: { name: string; className?: string }) {
   const initials = name
     .split(" ")

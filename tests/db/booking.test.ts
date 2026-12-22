@@ -151,7 +151,7 @@ describe("individual sessions", () => {
 
   it("rejects unqualified staff, for guests and for the admin", async () => {
     const { activityId, startsAt, staffIds } = await massageSlot();
-    const coach = await one<{ id: string }>(db, "select id from staff_profiles where slug = 'tomas-rivera'");
+    const coach = await one<{ id: string }>(db, "select id from staff_profiles where slug = 'claire-delmas'");
     await fails(
       BOOK_APPT,
       [activityId, startsAt, coach.id, "Guest", "a@example.com", randomUUID()],
