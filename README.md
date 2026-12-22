@@ -4,7 +4,7 @@ Website and booking platform for a fictional wellness studio in Bali. Portfolio 
 payment, and an admin demo open to everyone. The full scope is in
 [docs/oasium-wellness-claude-code-prompt.md](docs/oasium-wellness-claude-code-prompt.md).
 
-**Status:** the public website and guest booking work on real data. The retreat request form and the full admin come next.
+**Status:** the public website and guest booking (search, class calendar, checkout) work on real data. The retreat request form and the full admin come next.
 
 ## Setup
 

@@ -3,12 +3,12 @@ import Link from "next/link";
 import { getUpcomingSessions } from "@/features/sessions/queries";
 import { formatDay, formatPrice, formatTime, plural } from "@/lib/format";
 
-type Props = Parameters<typeof getUpcomingSessions>[0] & { empty: string };
+type Props = Parameters<typeof getUpcomingSessions>[0] & { empty: React.ReactNode };
 
 export async function SessionList({ empty, ...options }: Props) {
   await connection();
   const sessions = await getUpcomingSessions(options);
-  if (sessions.length === 0) return <p className="text-mushroom-dark">{empty}</p>;
+  if (sessions.length === 0) return <div className="text-mushroom-dark">{empty}</div>;
 
   return (
     <ul className="border-taupe border-t">

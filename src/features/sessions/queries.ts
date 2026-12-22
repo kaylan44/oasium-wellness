@@ -1,5 +1,6 @@
 import "server-only";
 import { z } from "zod";
+import { startsDuring, type TimeOfDay } from "@/features/search/params";
 import { addDays, studioDay } from "@/lib/format";
 import { createServerClient } from "@/lib/supabase/server";
 
@@ -21,6 +22,11 @@ export async function getUpcomingSessions(options: {
   activity?: string;
   staff?: string;
   onlyOpen?: boolean;
+  /** Studio calendar day. */
+  date?: string;
+  /** How many days from that date, one by default. */
+  days?: number;
+  time?: TimeOfDay;
 }): Promise<UpcomingSession[]> {
   let query = createServerClient()
     .from("class_session_overview")
@@ -32,14 +38,24 @@ export async function getUpcomingSessions(options: {
     .eq("activity.active", true)
     .gt("starts_at", new Date().toISOString())
     .order("starts_at")
-    .limit(options.limit);
+    // The time of day is filtered below, so read enough rows to fill the list.
+    .limit(options.time ? 200 : options.limit);
   if (options.activity) query = query.eq("activity.slug", options.activity);
   if (options.staff) query = query.eq("staff.slug", options.staff);
+  if (options.date) {
+    query = query
+      .gte("starts_at", `${options.date}T00:00:00+08:00`)
+      .lt("starts_at", `${addDays(options.date, options.days ?? 1)}T00:00:00+08:00`);
+  }
   if (options.onlyOpen) query = query.gt("remaining", 0);
 
   const { data, error } = await query;
   if (error) throw new Error(`Loading sessions failed: ${error.message}`);
-  return z.array(session).parse(data);
+  return z
+    .array(session)
+    .parse(data)
+    .filter((item) => startsDuring(item.starts_at, options.time))
+    .slice(0, options.limit);
 }
 
 /** One class, or null when it does not exist or can no longer be booked. */

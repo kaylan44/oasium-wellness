@@ -7,6 +7,8 @@ export default defineConfig({
   fullyParallel: true,
   workers: 3,
   timeout: 30_000,
+  // The hosted database is a network away.
+  expect: { timeout: 10_000 },
   reporter: "line",
   use: { baseURL: "http://localhost:3108", trace: "retain-on-failure" },
   projects: [

@@ -4,10 +4,11 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { PageLoading } from "@/components/booking/checkout-layout";
+import { SlotLinks } from "@/components/booking/slot-links";
 import { FilterLink } from "@/components/public/filter-link";
 import { getActivities } from "@/features/catalogue/queries";
 import { getAvailability } from "@/features/sessions/queries";
-import { addDays, formatPrice, formatShortDate, formatTime, isDate, studioDay } from "@/lib/format";
+import { addDays, formatPrice, formatShortDate, isDate, studioDay } from "@/lib/format";
 
 export const metadata: Metadata = { title: "Choose a Time", robots: { index: false } };
 
@@ -29,12 +30,6 @@ async function SlotPicker({ params, searchParams }: Props) {
     if (options.from && options.from > today) search.set("from", options.from);
     return `/book/session/${slug}${search.size ? `?${search}` : ""}`;
   };
-  const checkout = (slot: string) => {
-    const search = new URLSearchParams({ at: slot });
-    if (staff) search.set("staff", staff.slug);
-    return `/book/session/${slug}/checkout?${search}`;
-  };
-
   return (
     <div className="shell py-14 md:py-20">
       <h1 className="text-title">{activity.name}</h1>
@@ -88,18 +83,13 @@ async function SlotPicker({ params, searchParams }: Props) {
         </nav>
       </div>
       <Suspense key={`${staff?.slug}-${from}`} fallback={<PageLoading label="Loading free times…" />}>
-        <Week activity={slug} staff={staff?.slug} from={from} checkout={checkout} />
+        <Week activity={slug} staff={staff?.slug} from={from} />
       </Suspense>
     </div>
   );
 }
 
-async function Week(props: {
-  activity: string;
-  staff?: string;
-  from: string;
-  checkout: (slot: string) => string;
-}) {
+async function Week(props: { activity: string; staff?: string; from: string }) {
   const days = await getAvailability({ ...props, days: DAYS });
   return (
     <ul className="border-taupe mt-4 border-t">
@@ -109,20 +99,7 @@ async function Week(props: {
           {day.slots.length === 0 ? (
             <p className="text-mushroom-dark py-2.5 text-sm">No free time</p>
           ) : (
-            <ul className="grid grid-cols-[repeat(auto-fill,minmax(4.75rem,1fr))] gap-2">
-              {day.slots.map((slot) => (
-                <li key={slot}>
-                  <Link
-                    href={props.checkout(slot)}
-                    prefetch={false}
-                    className="border-taupe rounded-soft hover:bg-espresso hover:text-cream flex min-h-11 items-center justify-center border text-sm tabular-nums transition-colors"
-                  >
-                    <span className="sr-only">{formatShortDate(day.date)} at </span>
-                    {formatTime(slot)}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <SlotLinks activity={props.activity} staff={props.staff} date={day.date} slots={day.slots} />
           )}
         </li>
       ))}

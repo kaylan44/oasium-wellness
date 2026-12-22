@@ -6,6 +6,7 @@ const studioFormat = (options: Intl.DateTimeFormatOptions) =>
 
 const day = studioFormat({ weekday: "long", day: "numeric", month: "long" });
 const time = studioFormat({ hour: "2-digit", minute: "2-digit" });
+const hour = studioFormat({ hour: "2-digit", hourCycle: "h23" });
 const isoDay = new Intl.DateTimeFormat("en-CA", { timeZone: STUDIO_TIME_ZONE });
 const plainDate = new Intl.DateTimeFormat("en-GB", {
   timeZone: "UTC",
@@ -16,6 +17,7 @@ const plainDate = new Intl.DateTimeFormat("en-GB", {
 
 export const formatPrice = (cents: number) => euros.format(cents / 100).replace(/\.00$/, "");
 export const formatDay = (instant: string) => day.format(new Date(instant));
+export const studioHour = (instant: string) => Number(hour.format(new Date(instant)));
 export const formatTime = (instant: string) => time.format(new Date(instant));
 
 /** Studio calendar day (YYYY-MM-DD) of an instant. */
@@ -51,4 +53,5 @@ export const formatLongDate = (date: string) => longDate.format(new Date(date));
 export const formatDateRange = (start: string, end: string) =>
   plainDate.formatRange(new Date(start), new Date(end));
 
-export const plural = (count: number, word: string) => `${count} ${word}${count === 1 ? "" : "s"}`;
+export const plural = (count: number, word: string, many = `${word}s`) =>
+  `${count} ${count === 1 ? word : many}`;

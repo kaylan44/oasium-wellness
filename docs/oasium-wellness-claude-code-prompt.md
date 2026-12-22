@@ -132,7 +132,7 @@ On mobile, the accessible menu includes the admin link.
 
 ## Homepage
 
-1. **Hero:** immersive photography, brand name, concise headline such as "A softer way to reconnect.", supporting line, CTAs "Explore Experiences" and "Book a Session".
+1. **Hero:** immersive photography, brand name, concise headline such as "A softer way to reconnect.", supporting line, and a booking search bar (activity, date, time of day) that opens the booking page with matching results.
 2. **Introduction:** short brand statement.
 3. **Activities:** the five categories in an image-led layout, each linking to the filtered activity list.
 4. **Featured classes:** upcoming sessions with title, instructor, date/time, duration, price, remaining places and booking CTA.
@@ -173,6 +173,12 @@ The Studio, Contact, FAQ, Terms & Conditions, Privacy Policy, Cancellation Polic
 # 4. Booking experience
 
 Booking is a real application flow backed by the database.
+
+## Booking page
+
+- Opened from the homepage search bar, the header and activity pages, with the chosen activity, date and time of day already applied. The search bar stays available to refine.
+- **Class calendar** by default: seven days by part of the day, each class clickable with its remaining places. One day at a time on small screens. A list view is also available.
+- Free times of individual sessions are shown for the chosen date or activity.
 
 ## Group class
 

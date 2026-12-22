@@ -34,7 +34,8 @@
   }
   h1,
   h2,
-  h3 {
+  h3,
+  h4 {
     font-family: var(--font-serif);
     font-weight: 400;
     text-wrap: balance;
@@ -48,6 +49,11 @@
   }
   .on-dark :focus-visible {
     outline-color: var(--color-sand);
+  }
+  /* A light panel placed on a dark area. */
+  .on-light :focus-visible {
+    outline-color: var(--color-clay-dark);
+    outline-offset: 1px;
   }
   @media (prefers-reduced-motion: reduce) {
     *,

@@ -13,7 +13,7 @@ async function fillDetails(page: Page, email: string) {
 
 /** Opens a class with several places left, so parallel tests cannot fill it. */
 async function openClass(page: Page, activity: string) {
-  await page.goto(`/book?activity=${activity}`);
+  await page.goto(`/book?activity=${activity}&view=list`);
   await page
     .getByRole("listitem")
     .filter({ hasText: /(?:[4-9]|1\d) places left/ })

@@ -13,17 +13,18 @@ export async function allowWrite(action: string) {
     .digest("hex")
     .slice(0, 24);
   const db = createServerClient();
-  for (const [bucket, limit, window] of [
-    [`${action}:${visitor}`, 20, HOUR],
-    [`${action}:all`, 400, 24 * HOUR],
-  ] as const) {
+  const consume = async (bucket: string, limit: number, window: number) => {
     const { data, error } = await db.rpc("consume_quota", {
       p_bucket: bucket,
       p_limit: limit,
       p_window_seconds: window,
     });
     if (error) throw new Error(`Rate limit check failed: ${error.message}`);
-    if (!data) return false;
-  }
-  return true;
+    return data === true;
+  };
+  const allowed = await Promise.all([
+    consume(`${action}:${visitor}`, 20, HOUR),
+    consume(`${action}:all`, 400, 24 * HOUR),
+  ]);
+  return allowed.every(Boolean);
 }
