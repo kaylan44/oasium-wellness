@@ -2,7 +2,7 @@
 
 ## Mission
 
-Build **Oasium Wellness**, a polished full-stack website and booking platform for a fictional premium wellness studio in Bali. This is a **portfolio project**: visitors must be able to explore everything immediately, without creating an account.
+Build **Oasium Wellness**, a polished full-stack website and booking platform for a fictional premium wellness studio in Singapore. This is a **portfolio project**: visitors must be able to explore everything immediately, without creating an account.
 
 V1 combines:
 
@@ -23,11 +23,11 @@ These decisions take precedence over anything else in this document.
 | Customer | Books as a guest (name + email), gets a confirmation page with a reference. No customer area, no self-service cancellation |
 | Staff portal | None: schedules and availability are managed in the admin |
 | Retreats | Presentation pages + custom retreat request. No online retreat booking |
-| Payment | Simulated and clearly labelled as such |
-| Currency | EUR only |
+| Payment | Simulated. The interface says that nothing is charged online |
+| Currency | USD only |
 | Demo data | Shared Supabase database, reset every night |
 | Language | English, public site and admin |
-| Time zone | Studio time (`Asia/Makassar`), stated in the booking flow |
+| Time zone | Studio time (`Asia/Singapore`), stated in the booking flow |
 
 **Planned for V2:** Stripe, online retreat booking, transactional emails.
 
@@ -43,7 +43,7 @@ Do not build V2 features or leave disabled buttons announcing them.
 
 - **Name:** Oasium Wellness
 - **Tagline:** Move. Breathe. Restore.
-- **Location:** Bali, Indonesia (fictional studio)
+- **Location:** Singapore (fictional studio, presented as real on the website)
 - **Positioning:** organic luxury, calm, intimate, refined, contemporary wellness
 
 Oasium offers yoga, meditation, massage, pilates, fitness and multi-day wellness retreats.
@@ -70,13 +70,17 @@ Keep these tokens centralized.
 | `--color-clay-dark` | `#7F5742` | Accent text and links |
 | `--color-cocoa` | `#59483F` | Strong text, dark surfaces, footer |
 | `--color-espresso` | `#302722` | Main typography |
+| `--color-forest` | `#38473C` | Coloured sections, selected states |
+| `--color-sage` | `#B9C3AE` | Coloured sections, summary panels |
+| `--color-terracotta` | `#99482D` | Main buttons, one coloured section per page |
+| `--color-blush` | `#EFD9CB` | Coloured sections, timetables |
 | `--color-white` | `#FFFFFF` | Text on dark surfaces |
 
 `mushroom` and `clay` fall below the 4.5:1 WCAG AA ratio on light backgrounds. Use the `-dark` variants for normal-size text.
 
-Suggested ratio: 55% ivory / cream, 20% sand, 12% taupe / mushroom, 8% cocoa / espresso, 5% clay.
+Public pages alternate ivory with full-width coloured sections, so that no two neighbours share a color.
 
-Green must not be a dominant color. Avoid large saturated areas, vivid gradients and neon colors.
+Avoid vivid gradients and neon colors.
 
 ## Typography
 
@@ -126,7 +130,7 @@ Responsive and in English.
 
 - Home, The Studio, Activities, Retreats, Our Team, Contact
 - Book a Session (primary CTA)
-- **Admin access, top right:** a discreet but easy to find link (for example "Admin demo") that opens the dashboard directly
+- **Admin access, top right:** a discreet but easy to find link ("Admin") that opens the dashboard directly
 
 On mobile, the accessible menu includes the admin link.
 
@@ -139,16 +143,16 @@ On mobile, the accessible menu includes the admin link.
 5. **The studio:** photography and short presentation.
 6. **Our team:** selected staff, linking to their profiles.
 7. **Retreats:** upcoming programs and the custom retreat offering.
-8. **Testimonials:** clearly marked as demo content, never presented as verified.
+8. **Testimonials:** short quotes, never presented as verified.
 9. **Visit / contact:** location, opening hours, contact details, map placeholder.
-10. **Footer:** navigation, contact, policies, and a note that this is a fictional portfolio project.
+10. **Footer:** navigation, contact, policies.
 
 ## Activities
 
 - Overview page with category filters.
 - One detail page per activity: name, category, description, images, duration, price, level if relevant, group or individual format, capacity for group classes, qualified staff, upcoming sessions or available slots, booking CTA.
 
-Sample catalog: Hatha Yoga, Vinyasa Flow, Yin Yoga, Guided Meditation, Mindfulness, Relaxing Massage, Deep Tissue Massage, Mat Pilates, Pilates Flow, Mobility & Stretching, Functional Movement.
+Sample catalog: Hatha Yoga, Yin Yoga, Private Yoga, Guided Meditation, Relaxing Massage, Deep Tissue Massage, Pilates Flow, Private Pilates, Mobility & Stretching.
 
 ## Team
 
@@ -165,7 +169,7 @@ Team listing and individual profiles: portrait, name, role, biography, specialti
 
 The Studio, Contact, FAQ, Terms & Conditions, Privacy Policy, Cancellation Policy.
 
-- The Privacy Policy explains the demo context: data is fictional or temporary and erased by the nightly reset.
+- The Privacy Policy states that what visitors enter is erased every night and masked in the open admin.
 - The Contact page shows contact details only. Do not add a form that pretends to send an email.
 
 ---
@@ -211,7 +215,7 @@ Rules:
 
 ## Simulated payment
 
-- The payment step states clearly that no real payment is taken.
+- The payment step states clearly that nothing is charged online.
 - **Never ask for card details**, even fake ones.
 - The server calculates the price. Never trust a price sent by the browser.
 - Confirming creates the booking and its payment record (`provider = simulated`) in one transaction. V1 therefore needs no temporary hold on places.
@@ -223,7 +227,6 @@ Rules:
 - Shows the reference and booking details.
 - Its URL uses an unguessable identifier, not the short reference.
 - States that no email is sent. Do not promise reminders or messages.
-- Explains that the booking can be seen in the admin demo, with a link.
 
 ## Statuses
 
@@ -237,7 +240,7 @@ Keep these three separate:
 
 # 5. Admin dashboard
 
-Open to every visitor, with a compact, efficient interface in the Oasium palette. A persistent notice explains that this is a shared demo, reset every night. A link leads back to the public site.
+Open to every visitor, with a compact, efficient interface in the Oasium palette. A persistent notice explains that changes are shared and restored every night. A link leads back to the public site.
 
 ## Overview
 
@@ -367,7 +370,7 @@ Normalized schema with UUID keys, foreign keys, constraints, indexes and timesta
 Principles:
 
 - Bookings store the price paid, so later price changes do not alter history.
-- Store amounts as integer euro cents.
+- Store amounts as integer US dollar cents.
 - Store timestamps in UTC (`timestamptz`) and display them in studio time.
 
 ## Staff conflicts
@@ -405,7 +408,7 @@ The admin is public by design, so the demo must stay safe without authentication
 - **Database access:** server only. Enable RLS on every table with no policy for public roles, so the browser cannot query the database directly. The secret key never reaches the client.
 - **Validation:** every input is validated server-side with Zod.
 - **Personal data:** names and emails entered by visitors are masked server-side in all admin responses (for example `M••• D•••`, `m•••@•••`). Fictional seed customers stay readable. Searching must not reveal masked values.
-- **Forms:** show a short notice inviting visitors to use a fictional name and email.
+- **Forms:** state that no email is sent.
 - **Free text:** strict length limits, displayed as plain text only. Notes from visitor retreat requests are masked too.
 - **Images:** no uploads.
 - **Abuse:** rate-limit write operations, and cap the number of records that can be created between resets.

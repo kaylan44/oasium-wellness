@@ -11,7 +11,7 @@ type Props = {
 
 export function BookingSummary({ activity, staff, startsAt, endsAt, priceCents, children }: Props) {
   return (
-    <section aria-label="Your booking" className="bg-sand h-fit p-7 md:p-9">
+    <section aria-label="Your booking" className="bg-sage h-fit p-7 md:p-9">
       <h2 className="text-4xl">{activity}</h2>
       <dl className="mt-6 space-y-4">
         <div>
@@ -19,7 +19,7 @@ export function BookingSummary({ activity, staff, startsAt, endsAt, priceCents, 
           <dd className="mt-0.5">
             {formatDay(startsAt)}
             <span className="block tabular-nums">
-              {formatTime(startsAt)} to {formatTime(endsAt)}, Bali time
+              {formatTime(startsAt)} to {formatTime(endsAt)}, Singapore time
             </span>
           </dd>
         </div>

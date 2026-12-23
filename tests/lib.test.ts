@@ -2,7 +2,7 @@ import { expect, it } from "vitest";
 import { guestSchema } from "@/features/bookings/schema";
 import { calendarWindow, parseSearch, searchHref, startsDuring } from "@/features/search/params";
 import { calendarHref, calendarRange, parseCalendar } from "@/features/admin/calendar";
-import { euros, wordList } from "@/lib/forms";
+import { dollars, wordList } from "@/lib/forms";
 import { isAuthorizedCron } from "@/lib/cron";
 import {
   addDays,
@@ -23,13 +23,13 @@ it("only lets the scheduled job reset the demo", () => {
   expect(isAuthorizedCron("Bearer undefined", undefined)).toBe(false);
 });
 
-it("formats euro cents", () => {
-  expect(formatPrice(1800)).toBe("€18");
-  expect(formatPrice(123456)).toBe("€1,234.56");
+it("formats dollar cents", () => {
+  expect(formatPrice(1800)).toBe("$18");
+  expect(formatPrice(123456)).toBe("$1,234.56");
 });
 
 it("shows instants in studio time, across midnight", () => {
-  const instant = "2026-12-22T23:30:00Z"; // 07:30 the next day in Bali
+  const instant = "2026-12-22T23:30:00Z"; // 07:30 the next day in Singapore
   expect(formatDay(instant)).toMatch(/^Wednesday,? 23 December$/);
   expect(formatTime(instant)).toBe("07:30");
   expect(studioDay(new Date(instant))).toBe("2026-12-23");
@@ -68,8 +68,8 @@ it("reads a booking search and ignores what it cannot use", () => {
 });
 
 it("matches parts of the day in studio time", () => {
-  const morning = "2026-12-22T23:30:00Z"; // 07:30 in Bali
-  const noon = "2026-12-23T04:00:00Z"; // 12:00 in Bali
+  const morning = "2026-12-22T23:30:00Z"; // 07:30 in Singapore
+  const noon = "2026-12-23T04:00:00Z"; // 12:00 in Singapore
   expect(startsDuring(morning, "morning")).toBe(true);
   expect(startsDuring(morning, "evening")).toBe(false);
   expect(startsDuring(noon, "morning")).toBe(false);
@@ -96,9 +96,10 @@ it("shows whole weeks in the admin calendar", () => {
 });
 
 it("reads amounts and lists as people type them", () => {
-  expect(euros.parse("18,50")).toBe(1850);
-  expect(euros.parse(" 19.99 ")).toBe(1999);
-  for (const value of ["-1", "1e3", "", "10001", "1.234"]) expect(euros.safeParse(value).success).toBe(false);
+  expect(dollars.parse("18,50")).toBe(1850);
+  expect(dollars.parse(" 19.99 ")).toBe(1999);
+  for (const value of ["-1", "1e3", "", "10001", "1.234"])
+    expect(dollars.safeParse(value).success).toBe(false);
   expect(wordList.parse(" Yin, ,Hatha, Yin")).toEqual(["Yin", "Hatha"]);
 });
 

@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 /** Studio calendar day, some days from now. */
 const day = (offset: number) =>
-  new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Makassar" }).format(Date.now() + offset * 86_400_000);
+  new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Singapore" }).format(Date.now() + offset * 86_400_000);
 const search = (page: import("@playwright/test").Page) =>
   page.getByRole("search", { name: "Find a session" });
 

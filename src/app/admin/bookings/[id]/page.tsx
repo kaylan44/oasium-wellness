@@ -66,8 +66,8 @@ async function BookingDetails({ params }: Props) {
                 ),
               },
               {
-                label: "Simulated payment",
-                value: `${formatPrice(booking.price_cents)}, ${booking.payment_status === "voided" ? "voided" : "paid"}`,
+                label: "Payment",
+                value: `${formatPrice(booking.price_cents)}, ${booking.payment_status === "voided" ? "voided" : "nothing charged online"}`,
               },
               { label: "Booked on", value: formatInstant(booking.created_at) },
             ]}
@@ -107,7 +107,7 @@ function StatusActions({ booking, started }: { booking: Booking; started: boolea
         <ActionButton
           action={setBookingStatus}
           values={to("cancelled")}
-          confirm="Cancel this booking? Its place is released and the simulated payment voided. No message is sent."
+          confirm="Cancel this booking? Its place is released and its payment voided. No message is sent."
         >
           Cancel booking
         </ActionButton>
@@ -169,7 +169,7 @@ async function MoveAppointment({ booking }: { booking: Booking }) {
             name="time"
             type="time"
             step={300}
-            label="Start, Bali time"
+            label="Start, Singapore time"
             defaultValue={formatTime(booking.starts_at)}
           />
         </div>

@@ -10,12 +10,12 @@ export default function FaqPage() {
       intro="Short answers to the questions people ask before a first visit."
       sections={[
         {
-          title: "Is this a real studio?",
-          text: "No. Oasium Wellness is a portfolio project. The studio, its team and its prices are fictional, and no real payment is ever taken.",
+          title: "Do I pay when I book?",
+          text: "No. Nothing is charged online and we never ask for card details on this website.",
         },
         {
           title: "I have never done yoga. Where should I start?",
-          text: "Hatha Yoga, Guided Meditation and Mat Pilates welcome every level. Tell the teacher it is your first class and take all the rest you need.",
+          text: "Hatha Yoga, Guided Meditation and Mobility & Stretching welcome every level. Tell the teacher it is your first class and take all the rest you need.",
         },
         {
           title: "What should I bring?",
@@ -31,7 +31,7 @@ export default function FaqPage() {
         },
         {
           title: "Which time zone do you use?",
-          text: "Every time shown on this website is Bali time (UTC+8).",
+          text: "Every time shown on this website is Singapore time (UTC+8).",
         },
       ]}
     />

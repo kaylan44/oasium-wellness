@@ -7,23 +7,23 @@ export default function TermsPage() {
   return (
     <ProsePage
       title="Terms & Conditions"
-      intro="This website is a demonstration. Using it creates no contract and no obligation."
+      intro="The essentials of using this website and booking with us."
       sections={[
         {
-          title: "A fictional service",
-          text: "Oasium Wellness does not exist as a business. Classes, treatments, retreats, staff and prices are sample content, and nothing shown here can be bought or attended.",
+          title: "Bookings",
+          text: "A booking is for one person and one session. Retreat requests are not bookings: they are reviewed before any place is offered.",
         },
         {
-          title: "No payment",
-          text: "No real payment is taken and card details are never requested. Amounts are displayed to illustrate how a booking platform works.",
+          title: "Prices and payment",
+          text: "Prices are shown in US dollars. No payment is taken on this website and card details are never requested.",
         },
         {
-          title: "Shared demo",
-          text: "The admin area is open to every visitor. Please keep anything you type appropriate for others to see, and do not enter confidential information.",
+          title: "What you enter",
+          text: "The admin area can be opened without a login. Please keep anything you type appropriate for others to see, and do not enter confidential information.",
         },
         {
           title: "Availability",
-          text: "The website is provided as it is, without guarantee. Its data is reset every night.",
+          text: "The website is provided as it is, without guarantee. Bookings and requests made here are erased every night.",
         },
       ]}
     />

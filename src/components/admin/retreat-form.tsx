@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/form";
 import { saveRetreat } from "@/features/admin/actions";
 import type { AdminActivity, AdminRetreat, AdminStaff } from "@/features/admin/queries";
-import { toEuros } from "@/lib/forms";
+import { toDollars } from "@/lib/forms";
 import { imageOptions } from "./image-options";
 import { ProgramEditor } from "./program-editor";
 
@@ -37,9 +37,9 @@ export function RetreatForm(props: {
         />
         <TextField
           name="price"
-          label="Indicative price per person, in euros"
+          label="Indicative price per person, in US dollars"
           inputMode="decimal"
-          defaultValue={retreat ? toEuros(retreat.price_cents) : ""}
+          defaultValue={retreat ? toDollars(retreat.price_cents) : ""}
         />
         <TextField
           name="group_size"

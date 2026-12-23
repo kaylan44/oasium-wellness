@@ -7,6 +7,7 @@ import { SearchBar } from "@/components/booking/search-bar";
 import { SlotLinks } from "@/components/booking/slot-links";
 import { FilterLink } from "@/components/public/filter-link";
 import { SessionList, SessionListFallback } from "@/components/public/session-list";
+import { PageHeader } from "@/components/public/page-header";
 import { getActivities, getStudio, type Activity } from "@/features/catalogue/queries";
 import { parseSearch, searchHref, startsDuring, type BookingSearch } from "@/features/search/params";
 import { getAvailability } from "@/features/sessions/queries";
@@ -14,7 +15,7 @@ import { formatLongDate, formatPrice, formatShortDate, studioDay } from "@/lib/f
 
 export const metadata: Metadata = {
   title: "Book a Session",
-  description: "Book a group class or an individual session at Oasium Wellness. Demo with simulated payment.",
+  description: "Book a group class or an individual session at Oasium Wellness.",
 };
 
 type Props = PageProps<"/book">;
@@ -179,14 +180,18 @@ function ActivityLinks({ activities }: { activities: Activity[] }) {
 export default async function BookPage({ searchParams }: Props) {
   const [activities, studio] = await Promise.all([getActivities(), getStudio()]);
   return (
-    <div className="shell py-16 md:py-20">
-      <h1 className="text-title">Book a session</h1>
-      <p className="text-mushroom-dark mt-4 mb-10 leading-relaxed">
-        Payment is simulated, and all times are Bali time.
-      </p>
-      <Suspense fallback={<SearchBar activities={activities} horizonDays={studio.horizon_days} />}>
-        <Results searchParams={searchParams} />
-      </Suspense>
-    </div>
+    <>
+      <PageHeader
+        tone="forest"
+        title="Book a session"
+        intro="Choose a class or a private session. All times are Singapore time."
+        compact
+      />
+      <div className="shell py-10 md:py-16">
+        <Suspense fallback={<SearchBar activities={activities} horizonDays={studio.horizon_days} />}>
+          <Results searchParams={searchParams} />
+        </Suspense>
+      </div>
+    </>
   );
 }

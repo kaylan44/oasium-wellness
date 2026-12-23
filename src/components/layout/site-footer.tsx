@@ -24,11 +24,10 @@ export function SiteFooter() {
         <div className="sm:col-span-2 md:col-span-1">
           <p className="text-cream font-serif text-4xl">{site.tagline}</p>
           <p className="mt-6 max-w-sm text-sm leading-relaxed">
-            Oasium Wellness is a fictional studio, created as a portfolio project. No real booking or payment
-            is taken.
+            A small studio in Singapore for yoga, meditation, massage, pilates and movement.
           </p>
         </div>
-        <LinkList label="Footer" items={[...navigation, { href: "/admin", label: "Admin demo" }]} />
+        <LinkList label="Footer" items={[...navigation, { href: "/admin", label: "Admin" }]} />
         <LinkList label="Policies" items={policies} />
       </div>
     </footer>

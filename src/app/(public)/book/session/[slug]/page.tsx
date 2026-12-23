@@ -61,7 +61,7 @@ async function SlotPicker({ params, searchParams }: Props) {
       <div className="mt-12 flex flex-wrap items-end justify-between gap-4">
         <div>
           <h2 className="text-3xl">When?</h2>
-          <p className="text-mushroom-dark mt-1 text-sm">All times are Bali time.</p>
+          <p className="text-mushroom-dark mt-1 text-sm">All times are Singapore time.</p>
         </div>
         <nav aria-label="Week" className="flex gap-6 text-sm">
           {from > today && (

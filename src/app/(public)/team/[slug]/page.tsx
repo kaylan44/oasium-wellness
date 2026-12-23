@@ -69,7 +69,7 @@ export default async function StaffPage({ params }: Props) {
           </ul>
         </div>
       </div>
-      <section className="bg-cream">
+      <section className="bg-blush">
         <div className="shell py-20 md:py-28">
           <h2 className="text-title mb-10">Upcoming classes</h2>
           <Suspense fallback={<SessionListFallback rows={3} />}>

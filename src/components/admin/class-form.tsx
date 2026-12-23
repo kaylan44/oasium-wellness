@@ -1,7 +1,7 @@
 import { ActionForm, SelectField, TextField } from "@/components/ui/form";
 import { saveClassSession } from "@/features/admin/actions";
 import type { AdminActivity, AdminStaff } from "@/features/admin/queries";
-import { toEuros } from "@/lib/forms";
+import { toDollars } from "@/lib/forms";
 
 type Values = {
   id: string;
@@ -37,13 +37,19 @@ export function ClassForm(props: { values: Values; activities: AdminActivity[]; 
           options={staff.map((item) => ({ value: item.id, label: item.name }))}
         />
         <TextField name="date" type="date" label="Date" defaultValue={values.date} />
-        <TextField name="time" type="time" step={300} label="Start, Bali time" defaultValue={values.time} />
+        <TextField
+          name="time"
+          type="time"
+          step={300}
+          label="Start, Singapore time"
+          defaultValue={values.time}
+        />
         <TextField name="capacity" label="Capacity" inputMode="numeric" defaultValue={values.capacity} />
         <TextField
           name="price"
-          label="Price in euros"
+          label="Price in US dollars"
           inputMode="decimal"
-          defaultValue={toEuros(values.price_cents)}
+          defaultValue={toDollars(values.price_cents)}
           hint={values.id ? "Existing bookings keep the price they paid." : undefined}
         />
       </div>

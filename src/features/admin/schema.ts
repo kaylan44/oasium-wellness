@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { guestSchema } from "@/features/bookings/schema";
 import { isDate } from "@/lib/format";
-import { checkbox, clock, euros, optionalText, text, week, wholeNumber, wordList } from "@/lib/forms";
+import { checkbox, clock, dollars, optionalText, text, week, wholeNumber, wordList } from "@/lib/forms";
 import { photos } from "@/lib/photos";
 
 export const id = z.uuid("Choose an option.");
@@ -65,7 +65,7 @@ export const classSessionSchema = z.object({
   date,
   time: clock,
   capacity: wholeNumber(1, 100),
-  price: euros,
+  price: dollars,
 });
 
 export const activitySchema = z
@@ -79,7 +79,7 @@ export const activitySchema = z
     format: z.enum(["group", "individual"]),
     level: optionalText(40).transform((value) => value || null),
     duration: wholeNumber(15, 240),
-    price: euros,
+    price: dollars,
     capacity: z.string().trim().default(""),
     active: checkbox,
     staff: ids,
@@ -120,7 +120,7 @@ export const retreatSchema = z.object({
   summary: text(200),
   description: text(2000),
   image,
-  price: euros,
+  price: dollars,
   group_size: wholeNumber(1, 100),
   active: checkbox,
   activities: ids,
@@ -141,7 +141,9 @@ export const requestSchema = z.object({
     .string()
     .trim()
     .default("")
-    .pipe(z.union([z.literal("").transform(() => null), euros], "Enter an amount in euros, like 1180.")),
+    .pipe(
+      z.union([z.literal("").transform(() => null), dollars], "Enter an amount in US dollars, like 1180."),
+    ),
 });
 
 export const settingsSchema = z.object({

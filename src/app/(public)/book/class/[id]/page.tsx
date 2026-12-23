@@ -19,7 +19,7 @@ async function ClassCheckout({ params }: { params: PageProps<"/book/class/[id]">
     return (
       <Unavailable
         title={session ? "This class is full" : "This class can no longer be booked"}
-        text="Classes change every day, and the demo is reset every night. There are more to choose from."
+        text="The timetable changes every day. There are more classes to choose from."
         action={<ButtonLink href="/book">See upcoming classes</ButtonLink>}
       />
     );

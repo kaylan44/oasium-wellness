@@ -7,8 +7,8 @@ const uniqueEmail = () => `e2e-${crypto.randomUUID()}@example.com`;
 async function fillDetails(page: Page, email: string) {
   await page.getByRole("textbox", { name: "Name" }).fill("Test Guest");
   await page.getByRole("textbox", { name: "Email" }).fill(email);
-  await page.getByRole("button", { name: "Continue to payment" }).click();
-  await expect(page.getByRole("heading", { name: "Simulated payment" })).toBeFocused();
+  await page.getByRole("button", { name: "Continue" }).click();
+  await expect(page.getByRole("heading", { name: "Review and confirm" })).toBeFocused();
 }
 
 /** Opens a class with several places left, so parallel tests cannot fill it. */
@@ -47,7 +47,7 @@ test("books a class, and refuses the same email twice @mobile", async ({ page })
 test("explains invalid details", async ({ page }) => {
   await openClass(page, "yin-yoga");
   await page.getByRole("textbox", { name: "Email" }).fill("not-an-email");
-  await page.getByRole("button", { name: "Continue to payment" }).click();
+  await page.getByRole("button", { name: "Continue" }).click();
   await expect(page.getByText("Enter at least 2 characters.")).toBeVisible();
   await expect(page.getByText("Enter an address like name@example.com.")).toBeVisible();
   await expect(page.getByRole("textbox", { name: "Name" })).toBeFocused();

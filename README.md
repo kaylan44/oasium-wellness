@@ -1,6 +1,6 @@
 # Oasium Wellness
 
-Website and booking platform for a fictional wellness studio in Bali. Portfolio project: no account, no real
+Website and booking platform for a fictional wellness studio in Singapore. Portfolio project: no account, no real
 payment, and an admin demo open to everyone. The full scope is in
 [docs/oasium-wellness-claude-code-prompt.md](docs/oasium-wellness-claude-code-prompt.md).
 
@@ -41,7 +41,7 @@ Requires Node 22+, pnpm, the Supabase CLI and a hosted Supabase project. Docker 
   whatever the caller.
 - **The admin is open to everyone, on purpose.** Names, emails and notes typed by visitors are masked by the
   database views it reads, so no page and no search can reveal them. Writes are rate-limited.
-- **The demo resets every night** at 02:00 Bali time (18:00 UTC) through `/api/cron/reset-demo`.
+- **The demo resets every night** at 02:00 Singapore time (18:00 UTC) through `/api/cron/reset-demo`.
 
 Database diagram: see [docs/database.md](docs/database.md) (in French).
 

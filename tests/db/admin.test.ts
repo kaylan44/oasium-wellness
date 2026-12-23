@@ -24,8 +24,8 @@ const at = async (weekday: number, time: string) =>
   (
     await one<{ t: Date }>(
       db,
-      `select (d::date + $2::time) at time zone 'Asia/Makassar' as t
-       from generate_series((now() at time zone 'Asia/Makassar')::date + 40, now() + interval '50 days', '1 day') d
+      `select (d::date + $2::time) at time zone 'Asia/Singapore' as t
+       from generate_series((now() at time zone 'Asia/Singapore')::date + 40, now() + interval '50 days', '1 day') d
        where extract(dow from d) = $1 limit 1`,
       [weekday, time],
     )
@@ -54,7 +54,7 @@ it("masks what visitors typed in every admin view, but not demo customers", asyn
     const text = JSON.stringify(rows);
     expect(text).toContain("M••• D•••");
     expect(text).toContain("m•••@•••");
-    if (view !== "retreat_request_overview") expect(text).toContain("anna.keller@demo.example");
+    if (view !== "retreat_request_overview") expect(text).toContain("anna.keller@example.com");
     expect(text).not.toMatch(/Dupont|secret|private note/);
   }
 });
@@ -140,9 +140,9 @@ const activity = {
 const SAVE_ACTIVITY = "select save_activity($1, $2, $3) as id";
 
 it("creates, orders and protects activities", async () => {
-  const [hatha, vinyasa, ayu] = await Promise.all([
+  const [hatha, yin, ayu] = await Promise.all([
     idOf("activities", "hatha-yoga"),
-    idOf("activities", "vinyasa-flow"),
+    idOf("activities", "yin-yoga"),
     idOf("staff_profiles", "ayu-paramita"),
   ]);
   const { id } = await one<{ id: string }>(db, SAVE_ACTIVITY, [null, activity, [ayu]]);
@@ -157,12 +157,12 @@ it("creates, orders and protects activities", async () => {
   );
   await fails(SAVE_ACTIVITY, [hatha, activity, []], "STAFF_HAS_COMMITMENTS");
 
-  await db.query("select reorder_activity($1, true)", [vinyasa]);
+  await db.query("select reorder_activity($1, true)", [yin]);
   const { rows } = await db.query<{ slug: string }>(
     `select a.slug from activities a join activity_categories c on c.id = a.category_id
      where c.slug = 'yoga' order by a.sort_order`,
   );
-  expect(rows.map((row) => row.slug).slice(0, 2)).toEqual(["vinyasa-flow", "hatha-yoga"]);
+  expect(rows.map((row) => row.slug).slice(0, 2)).toEqual(["yin-yoga", "hatha-yoga"]);
 });
 
 it("stops booking classes of a deactivated activity", async () => {
@@ -226,7 +226,7 @@ it("saves retreats and keeps their team free", async () => {
   };
   const save = "select save_retreat($1, $2, $3, $4) as id";
   const { id } = await one<{ id: string }>(db, save, [null, data, [yin], [ayu]]);
-  const add = "select add_retreat_session($1, (now() at time zone 'Asia/Makassar')::date + $2::int)";
+  const add = "select add_retreat_session($1, (now() at time zone 'Asia/Singapore')::date + $2::int)";
   await fails(add, [id, 0], "DATE_IN_PAST");
   await fails(add, [id, 1], "STAFF_UNAVAILABLE"); // Ayu teaches within any two days.
   await db.query(add, [id, 45]);
