@@ -59,7 +59,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="bg-forest text-cream">
+      <section className="bg-sand">
         <div className="shell grid gap-8 py-18 md:grid-cols-12 md:py-32">
           <h2 className="text-title md:col-span-7">
             We made a place where nothing is rushed, and nobody is asked to perform.
@@ -70,7 +70,7 @@ export default async function HomePage() {
             sizes="176px"
             className="-order-1 size-28 md:order-none md:col-span-5 md:col-start-8 md:size-44"
           />
-          <p className="text-cream/90 leading-relaxed md:col-span-5 md:col-start-8">
+          <p className="text-cocoa leading-relaxed md:col-span-5 md:col-start-8">
             Classes stay small enough for a teacher to know your name. Treatments begin with a conversation.
             Between the two, there is tea, shade and as much time as you need.
           </p>
