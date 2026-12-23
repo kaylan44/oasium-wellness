@@ -35,7 +35,7 @@ async function massageSlot(minStaff = 1) {
   const slot = await one<{ starts_at: Date; staff_ids: string[] }>(
     db,
     `select s.starts_at, s.staff_ids from generate_series(1, 30) d,
-       lateral available_slots($1, (now() at time zone 'Asia/Makassar')::date + d) s
+       lateral available_slots($1, (now() at time zone 'Asia/Singapore')::date + d) s
      where cardinality(s.staff_ids) >= $2 order by s.starts_at limit 1`,
     [activity.id, minStaff],
   );
@@ -176,7 +176,7 @@ describe("individual sessions", () => {
     const { activityId, startsAt } = await massageSlot();
     const attempts = [
       new Date(startsAt.getTime() + 7 * 60_000),
-      new Date(startsAt.toISOString().slice(0, 10) + "T19:00:00Z"), // 03:00 in Bali
+      new Date(startsAt.toISOString().slice(0, 10) + "T19:00:00Z"), // 03:00 in Singapore
       new Date(Date.now() - 86_400_000),
     ];
     for (const at of attempts) {
@@ -206,8 +206,8 @@ describe("staff conflicts across tables", () => {
   it("blocks a class during a retreat", async () => {
     await fails(
       `insert into class_sessions (activity_id, staff_id, starts_at, ends_at, capacity, price_cents)
-       select a.id, s.id, (r.starts_on + time '12:00') at time zone 'Asia/Makassar',
-         (r.starts_on + time '13:00') at time zone 'Asia/Makassar', 10, 1000
+       select a.id, s.id, (r.starts_on + time '12:00') at time zone 'Asia/Singapore',
+         (r.starts_on + time '13:00') at time zone 'Asia/Singapore', 10, 1000
        from retreat_sessions r join retreat_staff rs on rs.program_id = r.program_id
        join staff_profiles s on s.id = rs.staff_id and s.slug = 'elena-marchetti'
        join activities a on a.slug = 'yin-yoga' limit $1`,
@@ -226,7 +226,7 @@ describe("staff conflicts across tables", () => {
     const slot = await one<{ starts_at: Date }>(
       db,
       `select s.starts_at from generate_series(1, 30) d, lateral available_slots($1,
-             (now() at time zone 'Asia/Makassar')::date + d, $2) s limit 1`,
+             (now() at time zone 'Asia/Singapore')::date + d, $2) s limit 1`,
       [yoga.id, target.staff_id],
     );
     const { id } = await one<{ id: string }>(db, BOOK_APPT, [

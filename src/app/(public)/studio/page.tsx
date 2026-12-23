@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { PageHeader } from "@/components/public/page-header";
 import { PhotoFrame } from "@/components/public/photo-frame";
 import { ButtonLink } from "@/components/ui/button-link";
 import { photos } from "@/lib/photos";
 
 export const metadata: Metadata = {
   title: "The Studio",
-  description: "The rooms, rhythm and philosophy of Oasium Wellness, a fictional studio in Bali.",
+  description: "The rooms, rhythm and philosophy of Oasium Wellness, a wellness studio in Singapore.",
 };
 
 const rooms = [
@@ -26,14 +27,12 @@ const rooms = [
 export default function StudioPage() {
   return (
     <>
-      <section className="shell py-20 md:py-28">
-        <h1 className="text-display max-w-[12ch]">Built around stillness</h1>
-        <p className="text-mushroom-dark mt-10 max-w-xl text-lg leading-relaxed md:ml-auto">
-          Oasium brings yoga, meditation, massage, pilates and movement under one roof. The idea is simple:
-          care for the body and the mind in the same place, at the same unhurried pace.
-        </p>
-      </section>
-      <div className="shell grid gap-6 pb-20 md:grid-cols-12 md:pb-28">
+      <PageHeader
+        tone="forest"
+        title="Built around stillness"
+        intro="Oasium brings yoga, meditation, massage, pilates and movement under one roof. The idea is simple: care for the body and the mind in the same place, at the same unhurried pace."
+      />
+      <div className="shell grid gap-6 py-16 md:grid-cols-12 md:py-28">
         <PhotoFrame
           photo={photos.bath}
           sizes="(min-width: 768px) 60vw, 92vw"
@@ -46,7 +45,7 @@ export default function StudioPage() {
           className="aspect-[4/3] md:col-span-4 md:mt-28 md:aspect-auto md:h-[27rem]"
         />
       </div>
-      <section className="bg-sand">
+      <section className="bg-sage">
         <div className="shell py-20 md:py-28">
           <h2 className="text-title">Three spaces, one rhythm</h2>
           <dl className="border-mushroom/50 mt-12 border-t">
@@ -57,7 +56,7 @@ export default function StudioPage() {
               </div>
             ))}
           </dl>
-          <ButtonLink href="/contact" className="mt-12">
+          <ButtonLink href="/contact" variant="forest" className="mt-12">
             Plan your visit
           </ButtonLink>
         </div>

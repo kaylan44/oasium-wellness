@@ -11,7 +11,6 @@ import meditation from "@/assets/photos/meditation.jpg";
 import movement from "@/assets/photos/movement.jpg";
 import pilates from "@/assets/photos/pilates.jpg";
 import sunrise from "@/assets/photos/sunrise.jpg";
-import temple from "@/assets/photos/temple.jpg";
 import warrior from "@/assets/photos/warrior.jpg";
 import yoga from "@/assets/photos/yoga.jpg";
 
@@ -32,7 +31,6 @@ export const photos = {
   movement: { src: movement, alt: "Person stretching in downward dog on a wooden floor" },
   pilates: { src: pilates, alt: "Person in a deep back stretch in a timber studio" },
   sunrise: { src: sunrise, alt: "Person meditating on a wooden deck in low golden light" },
-  temple: { src: temple, alt: "Balinese lakeside temple under a pale sky" },
   yoga: { src: yoga, alt: "Seated twist on a yoga mat in a bright room" },
 } satisfies Record<string, Photo>;
 
@@ -44,16 +42,12 @@ const defaults: Record<string, PhotoKey> = {
   "massage-wellness": "massage",
   pilates: "pilates",
   "fitness-movement": "movement",
-  "vinyasa-flow": "warrior",
   "yin-yoga": "beach",
   "private-yoga": "sunrise",
-  mindfulness: "lounge",
-  "mat-pilates": "core",
   "pilates-flow": "balance",
-  "functional-movement": "group",
   "relaxing-massage": "massage",
   "deep-tissue-massage": "massage-hands",
-  "stillness-in-ubud": "temple",
+  "stillness-in-the-city": "bath",
   "move-and-restore": "movement",
   "the-breathing-space": "sunrise",
 };

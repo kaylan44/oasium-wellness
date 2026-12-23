@@ -15,7 +15,7 @@ export function FilterLink({
       aria-current={active ? "true" : undefined}
       scroll={false}
       className={`rounded-soft flex min-h-11 items-center border px-4 text-sm transition-colors ${
-        active ? "border-espresso bg-espresso text-cream" : "border-taupe hover:bg-sand"
+        active ? "border-forest bg-forest text-cream" : "border-taupe hover:bg-sage/50"
       }`}
     >
       {children}

@@ -17,7 +17,7 @@ const fields = [
 ] as const;
 
 const buttonClass =
-  "rounded-soft bg-espresso text-cream hover:bg-cocoa min-h-12 px-7 text-sm transition-colors disabled:opacity-60";
+  "rounded-soft bg-terracotta text-cream hover:bg-terracotta-dark min-h-12 px-7 text-sm transition-colors disabled:opacity-60";
 
 export function CheckoutForm({ target, price, chooseAgainHref }: Props) {
   const router = useRouter();
@@ -25,14 +25,14 @@ export function CheckoutForm({ target, price, chooseAgainHref }: Props) {
   const [failure, setFailure] = useState<BookingFailure | null>(null);
   const [pending, setPending] = useState(false);
   const key = useRef<string | null>(null);
-  const paymentHeading = useRef<HTMLHeadingElement>(null);
+  const reviewHeading = useRef<HTMLHeadingElement>(null);
   const form = useForm<Guest>({
     resolver: zodResolver(guestSchema),
     defaultValues: { name: "", email: "" },
   });
 
   useEffect(() => {
-    if (guest) paymentHeading.current?.focus();
+    if (guest) reviewHeading.current?.focus();
   }, [guest]);
 
   // Next.js keeps visited pages mounted but hidden. Start afresh on the way out,
@@ -78,7 +78,7 @@ export function CheckoutForm({ target, price, chooseAgainHref }: Props) {
         <p className="text-mushroom-dark text-sm">Step 1 of 2</p>
         <h2 className="mt-1 text-4xl">Your details</h2>
         <p className="text-mushroom-dark mt-3 max-w-md leading-relaxed">
-          This is a demo, so please use a fictional name and email. No message will be sent.
+          Just a name and an email address. We do not send emails: your reference appears once you confirm.
         </p>
         <div className="mt-8 max-w-md space-y-6">
           {fields.map((field) => {
@@ -106,7 +106,7 @@ export function CheckoutForm({ target, price, chooseAgainHref }: Props) {
             );
           })}
           <button type="submit" className={`${buttonClass} w-full sm:w-auto`}>
-            Continue to payment
+            Continue
           </button>
         </div>
       </form>
@@ -116,12 +116,11 @@ export function CheckoutForm({ target, price, chooseAgainHref }: Props) {
   return (
     <div>
       <p className="text-mushroom-dark text-sm">Step 2 of 2</p>
-      <h2 ref={paymentHeading} tabIndex={-1} className="mt-1 text-4xl outline-none">
-        Simulated payment
+      <h2 ref={reviewHeading} tabIndex={-1} className="mt-1 text-4xl outline-none">
+        Review and confirm
       </h2>
       <p className="text-cocoa mt-3 max-w-md leading-relaxed">
-        No real payment is taken and no card details are needed. Confirming records a simulated payment of{" "}
-        {price}.
+        The price is {price}. Nothing is charged online and no card details are needed.
       </p>
       <dl className="border-taupe mt-8 max-w-md border-t">
         {fields.map((field) => (

@@ -22,7 +22,7 @@ it("seeds a populated studio, with full and nearly full classes", async () => {
     (select count(*)::int from custom_retreat_requests) as requests`,
   );
   console.log(counts);
-  expect(counts).toMatchObject({ activities: 13, staff: 6, requests: 4 });
+  expect(counts).toMatchObject({ activities: 9, staff: 6, requests: 4 });
   expect(counts.upcoming).toBeGreaterThan(60);
   expect(counts.full_classes).toBeGreaterThan(0);
   expect(counts.nearly_full).toBeGreaterThan(0);
@@ -89,4 +89,27 @@ it("lets the server role book, but not the public one", async () => {
   await expect(db.query("select * from customers")).rejects.toThrow("permission denied");
   await expect(db.query("select reset_demo()")).rejects.toThrow("permission denied");
   await db.exec("reset role");
+});
+
+it("places the studio in Singapore, without calling it a demo", async () => {
+  const row = await one<{
+    address: string;
+    timezone: string;
+    currency: string;
+    stale: number;
+    content: string;
+  }>(
+    db,
+    `select s.address, s.timezone, s.currency,
+    (select count(*)::int from pg_proc where pronamespace = 'public'::regnamespace
+      and prosrc like '%Makassar%') as stale,
+    concat((select json_agg(p) from staff_profiles p), (select json_agg(r) from retreat_programs r),
+      (select json_agg(q) from custom_retreat_requests q), (select json_agg(c.email) from customers c),
+      row_to_json(s)) as content
+    from studio_settings s`,
+  );
+  expect(row).toMatchObject({ timezone: "Asia/Singapore", currency: "USD", stale: 0 });
+  expect(row.address).toContain("Singapore");
+  expect(row.content).toContain("booking@oasium.com");
+  expect(row.content).not.toMatch(/ubud|\bbali\b|fictional|demo\b/i);
 });

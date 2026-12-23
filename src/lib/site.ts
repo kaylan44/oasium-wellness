@@ -1,7 +1,7 @@
 export const site = {
   name: "Oasium Wellness",
   tagline: "Move. Breathe. Restore.",
-  description: "A fictional wellness studio in Bali for yoga, meditation, massage, pilates and movement.",
+  description: "A wellness studio in Singapore for yoga, meditation, massage, pilates and movement.",
 };
 
 export const navigation = [

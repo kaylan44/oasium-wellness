@@ -2,7 +2,9 @@
 
 # Oasium Wellness
 
-Portfolio website and booking platform for a fictional Bali wellness studio. Setup and commands are in
+Portfolio website and booking platform for a fictional Singapore wellness studio. The website itself
+presents the studio as real: no "demo" or "fictional" wording in the interface, but never a false statement about
+payments, emails or personal data. Setup and commands are in
 [README.md](README.md), the scope and design rules in
 [docs/oasium-wellness-claude-code-prompt.md](docs/oasium-wellness-claude-code-prompt.md), the database in
 [docs/database.md](docs/database.md).
@@ -46,8 +48,8 @@ The `pre-push` hook in `.githooks` refuses pushes to `main`; `pnpm install` turn
 - The admin has no login, on purpose. It must read visitor names, emails and notes only through the views that mask
   them.
 - Every public write is validated with Zod and rate-limited with `allowWrite`.
-- Times are stored as instants and shown in `Asia/Makassar`. Use the helpers in `src/lib/format.ts`.
-- Prices are integer cents, in euros. Payments are simulated.
+- Times are stored as instants and shown in `Asia/Singapore`. Use the helpers in `src/lib/format.ts`.
+- Prices are integer cents, in US dollars. Payments are simulated.
 - IDs change at every reset: cached code and public links to the catalogue use slugs.
 - After an admin change that affects the public catalogue, call `updateTag(CATALOGUE_TAG)`; otherwise `refresh()`.
 - Next.js keeps visited pages mounted but hidden: reset client state on cleanup, and use role queries in Playwright.

@@ -66,7 +66,7 @@ export function SearchBar({ activities, horizonDays, search = {}, className = ""
       <div className="p-2.5">
         <button
           type="submit"
-          className="rounded-soft bg-espresso text-cream hover:bg-cocoa h-full min-h-13 w-full px-8 text-sm transition-colors"
+          className="rounded-soft bg-terracotta text-cream hover:bg-terracotta-dark h-full min-h-13 w-full px-8 text-sm transition-colors"
         >
           Find a session
         </button>

@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { AdminNav, NavLinks } from "@/components/admin/nav";
 
 export const metadata: Metadata = {
-  title: { default: "Admin demo", template: "%s | Oasium admin" },
+  title: { default: "Admin", template: "%s | Oasium admin" },
   robots: { index: false, follow: false },
 };
 
@@ -15,7 +15,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         Skip to content
       </a>
       <p className="bg-cocoa text-cream px-5 py-2.5 text-center text-sm">
-        Shared demo: everyone can edit this data, and it is reset every night at 02:00 Bali time.
+        Changes are visible to everyone. All data is restored every night at 02:00 Singapore time.
       </p>
       <header className="border-taupe/50 bg-cream border-b">
         <div className="flex min-h-16 items-center justify-between gap-4 px-5 lg:px-8">

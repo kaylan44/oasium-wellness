@@ -25,15 +25,15 @@ async function CustomerDetails({ params }: Props) {
     <>
       <PageHeader title={customer.name} note={customer.email} />
       <div className="grid gap-5">
-        <Panel title="Simulated payments">
+        <Panel title="Amounts">
           <Details
             items={[
-              { label: "Paid", value: formatPrice(customer.paid_cents) },
-              { label: "Voided by cancellations", value: formatPrice(voided) },
+              { label: "Booked", value: formatPrice(customer.paid_cents) },
+              { label: "Cancelled", value: formatPrice(voided) },
               { label: "Customer since", value: formatInstant(customer.created_at) },
               {
                 label: "Contact details",
-                value: customer.is_demo ? "Fictional demo customer" : "Masked, as a visitor typed them",
+                value: customer.is_demo ? "Readable" : "Masked, as typed on the website",
               },
             ]}
           />

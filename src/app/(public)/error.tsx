@@ -10,7 +10,7 @@ export default function PublicError({ reset }: { error: Error; reset: () => void
       <button
         type="button"
         onClick={reset}
-        className="rounded-soft bg-espresso text-cream hover:bg-cocoa mt-8 min-h-12 px-7 text-sm transition-colors"
+        className="rounded-soft bg-terracotta text-cream hover:bg-terracotta-dark mt-8 min-h-12 px-7 text-sm transition-colors"
       >
         Try again
       </button>

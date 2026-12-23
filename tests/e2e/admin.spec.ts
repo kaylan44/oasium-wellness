@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 const day = (offset: number) =>
-  new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Makassar" }).format(Date.now() + offset * 86_400_000);
+  new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Singapore" }).format(Date.now() + offset * 86_400_000);
 /** The next given weekday (0 is Sunday), at least `from` days ahead. */
 const weekday = (wanted: number, from: number) => {
   let offset = from;
@@ -16,16 +16,16 @@ test("opens in one click, and every section loads", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/");
-  await page.getByRole("link", { name: "Admin demo" }).first().click();
+  await page.getByRole("link", { name: "Admin" }).first().click();
   await expect(heading(page, "Overview")).toBeVisible();
-  await expect(page.getByText("Simulated revenue by activity")).toBeAttached();
+  await expect(page.getByText("Revenue by activity")).toBeAttached();
   for (const name of ["Bookings", "Calendar", "Activities", "Staff", "Customers", "Retreats", "Settings"]) {
     await page.getByRole("navigation", { name: "Admin" }).getByRole("link", { name }).click();
     await expect(heading(page, name)).toBeVisible();
     await expect(page.getByRole("main").getByText("Loading studio data…")).toHaveCount(0);
   }
   for (const [link, count] of [
-    ["Day", 8],
+    ["Day", 6],
     ["Week", 7],
   ] as const) {
     await page.goto("/admin/calendar");
@@ -39,14 +39,14 @@ test("opens in one click, and every section loads", async ({ page }) => {
 
 test("masks a guest, never finds them by email, then cancels the booking @mobile", async ({ page }) => {
   const email = `zelda-${crypto.randomUUID()}@example.com`;
-  await page.goto("/book?activity=mindfulness&view=list");
+  await page.goto("/book?activity=guided-meditation&view=list");
   await page
     .getByRole("link", { name: /^Book / })
     .last()
     .click();
   await page.getByRole("textbox", { name: "Name" }).fill("Zelda Quimby");
   await page.getByRole("textbox", { name: "Email" }).fill(email);
-  await page.getByRole("button", { name: "Continue to payment" }).click();
+  await page.getByRole("button", { name: "Continue" }).click();
   await page.getByRole("button", { name: "Confirm booking" }).click();
   await expect(heading(page, "Your place is confirmed")).toBeVisible();
   const reference = await page.getByText(/^OC-[A-Z2-9]{8}$/).innerText();
@@ -59,7 +59,7 @@ test("masks a guest, never finds them by email, then cancels the booking @mobile
   await search.fill(reference);
   await page.getByRole("button", { name: "Apply filters" }).click();
   await expect(page.getByRole("status").filter({ hasText: "1 booking" })).toBeVisible();
-  await page.getByRole("link", { name: "Mindfulness" }).click();
+  await page.getByRole("link", { name: "Guided Meditation" }).click();
   await expect(page.getByRole("link", { name: "Z••• Q•••" })).toBeVisible();
   await page.reload(); // Drops the previous pages, whose search field holds the name.
   await expect(page.getByRole("link", { name: "Z••• Q•••" })).toBeVisible();
@@ -71,7 +71,7 @@ test("masks a guest, never finds them by email, then cancels the booking @mobile
   await expect(page.getByRole("button", { name: "Keep it" })).toBeFocused();
   await page.getByRole("button", { name: "Cancel booking" }).click();
   await expect(page.getByText("the place was released and the payment voided")).toBeVisible();
-  await expect(page.getByText("€15, voided")).toBeVisible();
+  await expect(page.getByText("$14, voided")).toBeVisible();
 });
 
 test("creates an activity, a class and a booking, then cancels the class", async ({ page }) => {
@@ -86,23 +86,23 @@ test("creates an activity, a class and a booking, then cancels the class", async
   await page.getByLabel("Summary").fill("A quiet start.");
   await page.getByLabel("Description").fill("A slow flow at first light.");
   await page.getByLabel("Capacity").fill("6");
-  await page.getByLabel("Price in euros").fill("21,50");
+  await page.getByLabel("Price in US dollars").fill("21,50");
   await page.getByLabel("Ayu Paramita").check();
   await page.getByRole("button", { name: "Create activity" }).click();
   await expect(heading(page, name)).toBeVisible();
 
   await page.getByRole("link", { name: "See it on the website" }).click();
   await expect(heading(page, name)).toBeVisible();
-  await expect(page.getByText("€21.50").first()).toBeVisible();
+  await expect(page.getByText("$21.50").first()).toBeVisible();
 
   await page.goto("/admin/calendar/new");
   await page.getByLabel("Activity").selectOption({ label: name });
   await page.getByRole("button", { name: "Continue" }).click();
   await page.getByLabel("Date").fill(weekday(1, 42));
-  await page.getByLabel("Start, Bali time").fill("18:00");
+  await page.getByLabel("Start, Singapore time").fill("18:00");
   await page.getByRole("button", { name: "Create class" }).click();
   await saved(page, "is not available"); // Ayu stops at 16:00.
-  await page.getByLabel("Start, Bali time").fill("13:00");
+  await page.getByLabel("Start, Singapore time").fill("13:00");
   await page.getByRole("button", { name: "Create class" }).click();
   await expect(page.getByRole("heading", { name: "Guests, 0 of 6" })).toBeVisible();
   const classUrl = page.url();
@@ -115,7 +115,7 @@ test("creates an activity, a class and a booking, then cancels the class", async
   await page.getByLabel("Email").fill(`e2e-${crypto.randomUUID()}@example.com`);
   await page.getByRole("button", { name: "Create booking" }).click();
   await expect(heading(page, name)).toBeVisible();
-  await expect(page.getByText("€21.50, paid")).toBeVisible();
+  await expect(page.getByText("$21.50, nothing charged online")).toBeVisible();
 
   await page.goto(classUrl);
   await page.getByLabel("Capacity").fill("8");
@@ -140,10 +140,10 @@ test("books and moves an individual session", async ({ page }) => {
   await page.getByRole("button", { name: "Create booking" }).click();
   await expect(page.getByRole("heading", { name: "Change the person or time" })).toBeVisible();
 
-  await page.getByLabel("Start, Bali time").fill("03:00");
+  await page.getByLabel("Start, Singapore time").fill("03:00");
   await page.getByRole("button", { name: "Save changes" }).click();
   await saved(page, "is not available");
-  await page.getByLabel("Start, Bali time").fill("12:00");
+  await page.getByLabel("Start, Singapore time").fill("12:00");
   await page.getByRole("button", { name: "Save changes" }).click();
   await saved(page, "Session updated.");
   await expect(page.getByText(/12:00 to 12:55/)).toBeVisible();
@@ -166,19 +166,19 @@ test("sends a retreat request and processes it in the admin @mobile", async ({ p
   await expect(heading(page, "Your request is recorded")).toBeVisible();
   const reference = await page.getByText(/^OR-[A-Z2-9]{8}$/).innerText();
 
-  await page.getByRole("link", { name: "See it in the admin demo" }).click();
+  await page.goto("/admin/retreats");
   await page.getByRole("row").filter({ hasText: reference }).getByRole("link").click();
   await expect(heading(page, "W••• Q•••")).toBeVisible();
   await expect(page.getByText("Hidden, as a visitor wrote it.")).toBeVisible();
   expect(await page.content()).not.toMatch(/surprise|Quimby|wanda-/);
   await page.getByLabel("Status").selectOption("proposal_sent");
-  await page.getByLabel("Proposed price in euros, optional").fill("1200");
+  await page.getByLabel("Proposed price in US dollars, optional").fill("1200");
   await page.getByLabel("Proposal", { exact: true }).fill("Five days in March.");
   await page.getByRole("button", { name: "Save request" }).click();
   await saved(page, "Request saved.");
   await page.reload();
   await expect(page.getByLabel("Status")).toHaveValue("proposal_sent");
-  await expect(page.getByLabel("Proposed price in euros, optional")).toHaveValue("1200");
+  await expect(page.getByLabel("Proposed price in US dollars, optional")).toHaveValue("1200");
 });
 
 test("manages time off, retreat dates and settings", async ({ page }) => {

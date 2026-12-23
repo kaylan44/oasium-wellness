@@ -91,11 +91,11 @@ async function Overview() {
       </div>
 
       <div className="grid content-start gap-5">
-        <Panel title="Simulated revenue">
+        <Panel title="Revenue">
           <p className="text-3xl tabular-nums">{formatPrice(overview.revenue_30_days_cents)}</p>
           <p className="text-mushroom-dark mt-1 mb-5 text-sm">Booked in the last 30 days, by activity</p>
           <table className="w-full text-sm">
-            <caption className="sr-only">Simulated revenue by activity, last 30 days</caption>
+            <caption className="sr-only">Revenue by activity, last 30 days</caption>
             <tbody>
               {overview.revenue_by_activity.map((item) => (
                 <tr key={item.name}>

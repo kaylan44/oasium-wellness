@@ -1,6 +1,6 @@
-export const STUDIO_TIME_ZONE = "Asia/Makassar";
+export const STUDIO_TIME_ZONE = "Asia/Singapore";
 
-const euros = new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR" });
+const dollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 const studioFormat = (options: Intl.DateTimeFormatOptions) =>
   new Intl.DateTimeFormat("en-GB", { timeZone: STUDIO_TIME_ZONE, ...options });
 
@@ -15,7 +15,7 @@ const plainDate = new Intl.DateTimeFormat("en-GB", {
   year: "numeric",
 });
 
-export const formatPrice = (cents: number) => euros.format(cents / 100).replace(/\.00$/, "");
+export const formatPrice = (cents: number) => dollars.format(cents / 100).replace(/\.00$/, "");
 export const formatDay = (instant: string) => day.format(new Date(instant));
 export const studioHour = (instant: string) => Number(hour.format(new Date(instant)));
 export const formatTime = (instant: string) => time.format(new Date(instant));
@@ -66,7 +66,7 @@ const instant = studioFormat({
 /** Day and time together, in studio time. */
 export const formatInstant = (value: string) => instant.format(new Date(value));
 
-/** The instant of a studio date (YYYY-MM-DD) and time (HH:MM). Bali has no daylight saving. */
+/** The instant of a studio date (YYYY-MM-DD) and time (HH:MM). Singapore has no daylight saving. */
 export const studioInstant = (date: string, time: string) =>
   new Date(`${date}T${time.slice(0, 5)}:00+08:00`).toISOString();
 

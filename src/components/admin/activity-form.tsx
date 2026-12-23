@@ -9,7 +9,7 @@ import {
 import { saveActivity } from "@/features/admin/actions";
 import type { AdminActivity, AdminStaff } from "@/features/admin/queries";
 import type { Category } from "@/features/catalogue/queries";
-import { toEuros } from "@/lib/forms";
+import { toDollars } from "@/lib/forms";
 import { imageOptions } from "./image-options";
 
 export function ActivityForm(props: {
@@ -71,9 +71,9 @@ export function ActivityForm(props: {
         />
         <TextField
           name="price"
-          label="Price in euros"
+          label="Price in US dollars"
           inputMode="decimal"
-          defaultValue={activity ? toEuros(activity.price_cents) : ""}
+          defaultValue={activity ? toDollars(activity.price_cents) : ""}
         />
         <TextField name="level" label="Level, optional" defaultValue={activity?.level ?? ""} maxLength={40} />
         <SelectField name="image" label="Image" defaultValue={activity?.image ?? ""} options={imageOptions} />

@@ -63,7 +63,7 @@ export async function ClassCalendar({ search, today, horizonDays, empty }: Props
                     aria-current={day === shown ? "date" : undefined}
                     className={`rounded-soft flex min-h-14 flex-col items-center justify-center border text-xs ${
                       day === shown
-                        ? "border-espresso bg-espresso text-cream"
+                        ? "border-forest bg-forest text-cream"
                         : byDay.get(day)!.length > 0
                           ? "border-taupe"
                           : "text-mushroom-dark border-transparent"

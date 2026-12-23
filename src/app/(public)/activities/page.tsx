@@ -1,3 +1,4 @@
+import { PageHeader } from "@/components/public/page-header";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ActivityGrid } from "@/components/public/activity-grid";
@@ -50,15 +51,17 @@ async function Listing({ selected }: { selected?: string }) {
 
 export default function ActivitiesPage({ searchParams }: PageProps<"/activities">) {
   return (
-    <div className="shell py-20 md:py-28">
-      <h1 className="text-display">Activities</h1>
-      <p className="text-mushroom-dark mt-8 mb-14 max-w-xl text-lg leading-relaxed">
-        Join a small group class, or take an hour that is only yours. Every level is welcome unless a class
-        says otherwise.
-      </p>
-      <Suspense fallback={<Listing />}>
-        <FilteredActivities searchParams={searchParams} />
-      </Suspense>
-    </div>
+    <>
+      <PageHeader
+        tone="blush"
+        title="Activities"
+        intro="Join a small group class, or take an hour that is only yours. Every level is welcome unless a class says otherwise."
+      />
+      <div className="shell py-12 md:py-20">
+        <Suspense fallback={<Listing />}>
+          <FilteredActivities searchParams={searchParams} />
+        </Suspense>
+      </div>
+    </>
   );
 }

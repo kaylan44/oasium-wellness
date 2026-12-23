@@ -9,7 +9,7 @@ export default async function CancellationPage() {
   return (
     <ProsePage
       title="Cancellation Policy"
-      intro="The rules this fictional studio would apply. No real money is involved."
+      intro="Plans change. Here is how we handle it, for you and for us."
       sections={[
         {
           title: "Classes and individual sessions",
@@ -22,10 +22,6 @@ export default async function CancellationPage() {
         {
           title: "If we cancel",
           text: "When a teacher is unavailable and cannot be replaced, the class is cancelled and all its bookings with it.",
-        },
-        {
-          title: "In this demo",
-          text: "Bookings are cancelled from the admin area, which is open to everyone.",
         },
       ]}
     />

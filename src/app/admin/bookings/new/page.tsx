@@ -90,7 +90,7 @@ async function Times({ activity, date }: { activity: AdminActivity; date: string
           <ChoiceGroup
             type="radio"
             name="target"
-            label={activity.format === "group" ? "Class" : `Start on ${formatLongDate(date)}, Bali time`}
+            label={activity.format === "group" ? "Class" : `Start on ${formatLongDate(date)}, Singapore time`}
             options={options}
           />
           {activity.format === "individual" && (
@@ -110,7 +110,7 @@ async function Times({ activity, date }: { activity: AdminActivity; date: string
             type="email"
             label="Email"
             autoComplete="off"
-            hint="Use fictional details. They are masked once saved."
+            hint="Name and email are masked once saved."
           />
         </div>
       </ActionForm>

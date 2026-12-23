@@ -13,6 +13,12 @@
   --color-clay-dark: #7f5742;
   --color-cocoa: #59483f;
   --color-espresso: #302722;
+  /* Garden accents: coloured sections and main buttons. */
+  --color-forest: #38473c;
+  --color-sage: #b9c3ae;
+  --color-terracotta: #99482d;
+  --color-terracotta-dark: #7c3820;
+  --color-blush: #efd9cb;
 
   --font-serif: var(--font-cormorant), Georgia, serif;
   --font-sans: var(--font-dm-sans), system-ui, sans-serif;

@@ -31,7 +31,7 @@ async function ClassDetails({ params }: Props) {
     <>
       <PageHeader
         title={session.activity.name}
-        note={`${formatInstant(session.starts_at)} to ${formatTime(session.ends_at)}, Bali time`}
+        note={`${formatInstant(session.starts_at)} to ${formatTime(session.ends_at)}, Singapore time`}
       />
       <div className="grid gap-5">
         <Panel title={session.status === "cancelled" ? "Cancelled class" : editable ? "Edit class" : "Class"}>

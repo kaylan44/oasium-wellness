@@ -22,4 +22,3 @@ The six team portraits in `src/assets/team` were supplied by the project owner, 
 | `core.jpg` | https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b |
 | `balance.jpg` | https://images.unsplash.com/photo-1599447421416-3414500d18a5 |
 | `group.jpg` | https://images.unsplash.com/photo-1518611012118-696072aa579a |
-| `temple.jpg` | https://images.unsplash.com/photo-1537996194471-e657df975ab4 |

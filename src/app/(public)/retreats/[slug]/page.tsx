@@ -66,7 +66,7 @@ export default async function RetreatPage({ params }: Props) {
             ))}
           </ol>
         </section>
-        <dl className="bg-sand h-fit space-y-7 p-8">
+        <dl className="bg-sage h-fit space-y-7 p-8">
           <div>
             <dt className="text-cocoa text-sm">Dates</dt>
             <dd className="mt-1 tabular-nums">
@@ -101,7 +101,11 @@ export default async function RetreatPage({ params }: Props) {
           <div>
             <dt className="sr-only">Next step</dt>
             <dd>
-              <ButtonLink href={`/retreats/request?program=${retreat.slug}`} className="w-full">
+              <ButtonLink
+                variant="forest"
+                href={`/retreats/request?program=${retreat.slug}`}
+                className="w-full"
+              >
                 Enquire about this retreat
               </ButtonLink>
               <p className="text-cocoa mt-3 text-sm">An enquiry is not a booking.</p>

@@ -256,8 +256,8 @@ erDiagram
     studio_settings {
         boolean id PK "toujours true"
         text name
-        text timezone "Asia/Makassar"
-        text currency "EUR"
+        text timezone "Asia/Singapore"
+        text currency "USD"
         int lead_time_minutes
         int horizon_days
         int buffer_minutes

@@ -25,19 +25,16 @@ export default function RequestSentPage(props: Props) {
       <div className="max-w-xl">
         <FocusedHeading className="text-title">Your request is recorded</FocusedHeading>
         <p className="text-cocoa mt-5 text-lg leading-relaxed">
-          This is not a confirmed booking. The studio would now review your dates and prepare a proposal.
+          This is not a confirmed booking. Your dates and wishes are reviewed before any proposal is made.
         </p>
         <Suspense>
           <Reference {...props} />
         </Suspense>
         <p className="text-mushroom-dark mt-8 leading-relaxed">
-          No email is sent in this demo, so keep the reference if you want to find the request in the admin.
+          No email is sent, so please keep this reference.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <ButtonLink href="/admin/retreats">See it in the admin demo</ButtonLink>
-          <ButtonLink href="/retreats" variant="outline">
-            Back to retreats
-          </ButtonLink>
+          <ButtonLink href="/retreats">Back to retreats</ButtonLink>
         </div>
       </div>
     </div>

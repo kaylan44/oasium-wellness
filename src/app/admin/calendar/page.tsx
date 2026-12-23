@@ -96,7 +96,9 @@ async function Calendar({ searchParams }: Pick<Props, "searchParams">) {
       </Form>
       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-6">
         <p className="font-serif text-3xl">{title}</p>
-        <p className="text-mushroom-dark text-sm">{plural(entries.length, "entry", "entries")}, Bali time</p>
+        <p className="text-mushroom-dark text-sm">
+          {plural(entries.length, "entry", "entries")}, Singapore time
+        </p>
       </div>
       {params.view === "day" && (
         <DayView

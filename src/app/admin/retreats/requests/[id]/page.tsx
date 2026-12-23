@@ -8,7 +8,7 @@ import { getRetreatRequest } from "@/features/admin/queries";
 import { requestStatuses, statusLabels } from "@/features/admin/schema";
 import { getCategories } from "@/features/catalogue/queries";
 import { formatDateRange, formatInstant, plural } from "@/lib/format";
-import { toEuros } from "@/lib/forms";
+import { toDollars } from "@/lib/forms";
 
 export const metadata: Metadata = { title: "Retreat request" };
 
@@ -72,15 +72,15 @@ async function RequestDetails({ params }: Props) {
               <SelectField
                 name="status"
                 label="Status"
-                hint="For the record only: this demo sends no message."
+                hint="For the record only: no message is sent."
                 defaultValue={request.status}
                 options={requestStatuses.map((value) => ({ value, label: statusLabels[value] }))}
               />
               <TextField
                 name="proposal_price"
-                label="Proposed price in euros, optional"
+                label="Proposed price in US dollars, optional"
                 inputMode="decimal"
-                defaultValue={request.proposal_cents === null ? "" : toEuros(request.proposal_cents)}
+                defaultValue={request.proposal_cents === null ? "" : toDollars(request.proposal_cents)}
               />
               <TextAreaField
                 name="proposal"

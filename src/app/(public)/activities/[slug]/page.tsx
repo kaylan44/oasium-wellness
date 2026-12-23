@@ -112,10 +112,10 @@ export default async function ActivityPage({ params }: Props) {
           </ul>
         </div>
       </div>
-      <section className="bg-cream">
+      <section className="bg-blush">
         <div className="shell py-20 md:py-28">
           <h2 className="text-title">{isGroup ? "Upcoming classes" : "Next free times"}</h2>
-          <p className="text-mushroom-dark mt-3 mb-10">All times are Bali time.</p>
+          <p className="text-cocoa mt-3 mb-10">All times are Singapore time.</p>
           <Suspense fallback={<SessionListFallback rows={3} />}>
             {isGroup ? (
               <SessionList activity={activity.slug} limit={6} empty="No class is scheduled at the moment." />

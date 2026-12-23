@@ -32,14 +32,14 @@ export const wholeNumber = (min: number, max: number) =>
     .transform(Number)
     .refine((value) => value >= min && value <= max, `Enter a number from ${min} to ${max}.`);
 
-/** Euros as typed, for example 18 or 18.50, stored as cents. */
-export const euros = z
+/** US dollars as typed, for example 18 or 18.50, stored as cents. */
+export const dollars = z
   .string()
   .trim()
-  .regex(/^\d{1,5}([.,]\d{1,2})?$/, "Enter an amount in euros, like 18 or 18.50.")
+  .regex(/^\d{1,5}([.,]\d{1,2})?$/, "Enter an amount in US dollars, like 18 or 18.50.")
   .transform((value) => Math.round(Number(value.replace(",", ".")) * 100))
-  .refine((cents) => cents <= 1_000_000, "Enter €10,000 at most.");
-export const toEuros = (cents: number) => (cents % 100 ? (cents / 100).toFixed(2) : String(cents / 100));
+  .refine((cents) => cents <= 1_000_000, "Enter $10,000 at most.");
+export const toDollars = (cents: number) => (cents % 100 ? (cents / 100).toFixed(2) : String(cents / 100));
 
 /** Comma-separated words, as a list. */
 export const wordList = z

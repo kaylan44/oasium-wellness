@@ -14,8 +14,8 @@ async function Settings() {
       <Panel title="Fixed in this version">
         <Details
           items={[
-            { label: "Currency", value: "Euro (EUR)" },
-            { label: "Time zone", value: "Bali time (Asia/Makassar, UTC+8)" },
+            { label: "Currency", value: "US dollar (USD)" },
+            { label: "Time zone", value: "Singapore time (Asia/Singapore, UTC+8)" },
           ]}
         />
       </Panel>

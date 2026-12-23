@@ -13,10 +13,7 @@ export default function NewStaffPage() {
   return (
     <div className="max-w-4xl">
       <BackLink href="/admin/staff">All staff</BackLink>
-      <PageHeader
-        title="New profile"
-        note="Please use a fictional person: profiles appear on the public website."
-      />
+      <PageHeader title="New profile" note="Profiles appear on the public website." />
       <Loader>
         <NewStaff />
       </Loader>

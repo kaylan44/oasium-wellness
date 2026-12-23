@@ -27,15 +27,23 @@ export function MobileMenu() {
         aria-expanded={open}
         aria-controls="mobile-menu"
         onClick={() => setOpen(!open)}
-        className="-mr-3 min-h-11 px-3 text-sm"
+        aria-label={open ? "Close" : "Menu"}
+        className="-mr-2.5 flex size-11 items-center justify-center"
       >
-        {open ? "Close" : "Menu"}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          className="size-6 fill-none stroke-current stroke-[1.5]"
+          strokeLinecap="round"
+        >
+          <path d={open ? "M6 6l12 12M18 6L6 18" : "M4 7h16M4 12h16M4 17h16"} />
+        </svg>
       </button>
       <nav
         id="mobile-menu"
         aria-label="Main"
         hidden={!open}
-        className="border-taupe/50 bg-ivory shadow-soft absolute inset-x-0 top-full border-y px-5 py-4"
+        className="on-dark bg-forest text-cream shadow-soft absolute inset-x-0 top-full px-5 py-4"
       >
         <ul>
           {[...navigation, { href: "/book", label: "Book a session" }].map((item) => (
@@ -49,9 +57,9 @@ export function MobileMenu() {
               </Link>
             </li>
           ))}
-          <li className="border-taupe/50 mt-3 border-t pt-3">
-            <Link href="/admin" className="text-clay-dark block py-3 text-sm">
-              Open the admin demo
+          <li className="border-sage/40 mt-3 border-t pt-3">
+            <Link href="/admin" className="text-sage block py-3 text-sm">
+              Admin
             </Link>
           </li>
         </ul>

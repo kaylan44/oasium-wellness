@@ -27,7 +27,7 @@ async function Confirmation({ params }: { params: PageProps<"/booking/[id]">["pa
     return (
       <Unavailable
         title="This booking no longer exists"
-        text="The demo is reset every night, and all bookings made by visitors are erased."
+        text="Booking pages are only kept until 02:00, Singapore time, on the night after they are made."
         action={<ButtonLink href="/book">Book a session</ButtonLink>}
       />
     );
@@ -39,14 +39,11 @@ async function Confirmation({ params }: { params: PageProps<"/booking/[id]">["pa
         <p className="text-mushroom-dark mt-10 text-sm">Booking reference</p>
         <p className="mt-1 text-2xl tracking-wide tabular-nums">{booking.reference}</p>
         <p className="text-cocoa mt-8 max-w-md leading-relaxed">
-          No email is sent, so note this reference or keep this page open. It stays available until the
-          nightly reset, at 02:00 Bali time.
+          No email is sent, so note this reference or keep this page open. It stays available until 02:00
+          tonight, Singapore time.
         </p>
         <div className="mt-10 flex flex-col gap-3 sm:flex-row">
           <ButtonLink href="/">Back to the homepage</ButtonLink>
-          <ButtonLink href="/admin" variant="outline">
-            Open the admin demo
-          </ButtonLink>
         </div>
       </div>
       <BookingSummary
@@ -57,9 +54,7 @@ async function Confirmation({ params }: { params: PageProps<"/booking/[id]">["pa
         priceCents={booking.price_cents}
       >
         <p className="text-cocoa mt-4 text-sm">
-          {booking.status === "cancelled"
-            ? "The simulated payment was voided."
-            : "Simulated payment, nothing was charged."}
+          {booking.status === "cancelled" ? "Nothing is due." : "Nothing was charged online."}
         </p>
       </BookingSummary>
     </div>

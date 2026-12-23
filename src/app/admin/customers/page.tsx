@@ -94,7 +94,7 @@ export default function CustomersPage({ searchParams }: Props) {
     <>
       <PageHeader
         title="Customers"
-        note="Built from bookings and retreat requests. Details typed by visitors are masked; the readable ones are fictional."
+        note="Built from bookings and retreat requests. Details typed on the website are masked."
       />
       <Loader>
         <Customers searchParams={searchParams} />

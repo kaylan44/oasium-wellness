@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { PageHeader } from "@/components/public/page-header";
 import { ActionForm, ChoiceGroup, SelectField, TextAreaField, TextField } from "@/components/ui/form";
 import { getCategories, getRetreats } from "@/features/catalogue/queries";
 import { requestRetreat } from "@/features/retreats/actions";
@@ -57,20 +58,21 @@ async function RequestForm({ searchParams }: Partial<Pick<Props, "searchParams">
 
 export default function RetreatRequestPage({ searchParams }: Props) {
   return (
-    <div className="shell grid gap-12 py-20 md:grid-cols-[1fr_1.4fr] md:py-28">
-      <div>
-        <h1 className="text-title">Tell us about your retreat</h1>
-        <p className="text-cocoa mt-6 max-w-sm leading-relaxed">
-          Choose a programme to adapt, or start from your own idea. The studio reviews each request before
-          proposing anything: this is not a booking.
+    <>
+      <PageHeader
+        tone="blush"
+        title="Tell us about your retreat"
+        intro="Choose a programme to adapt, or start from your own idea. The studio reviews each request before proposing anything: this is not a booking."
+        compact
+      />
+      <div className="shell py-12 md:py-20">
+        <p className="text-mushroom-dark mb-8 leading-relaxed">
+          We do not send emails, so note the reference shown once your request is sent.
         </p>
-        <p className="text-mushroom-dark mt-4 max-w-sm leading-relaxed">
-          This is a demo, so please use a fictional name and email. No message will be sent.
-        </p>
+        <Suspense fallback={<RequestForm />}>
+          <RequestForm searchParams={searchParams} />
+        </Suspense>
       </div>
-      <Suspense fallback={<RequestForm />}>
-        <RequestForm searchParams={searchParams} />
-      </Suspense>
-    </div>
+    </>
   );
 }
