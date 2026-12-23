@@ -36,7 +36,7 @@ export default async function StaffPage({ params }: Props) {
         <Portrait
           person={person}
           sizes="(min-width: 768px) 40vw, 100vw"
-          className="aspect-square md:aspect-[4/5]"
+          className="aspect-square w-full self-start"
           preload
         />
         <div className="md:pt-10">

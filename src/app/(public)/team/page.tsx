@@ -24,7 +24,7 @@ export default async function TeamPage() {
               <Portrait
                 person={person}
                 sizes="(min-width: 1024px) 33vw, 50vw"
-                className="aspect-[4/5]"
+                className="aspect-square"
                 zoom
               />
               <h2 className="mt-4 text-2xl">{person.name}</h2>

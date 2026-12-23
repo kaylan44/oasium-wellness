@@ -28,12 +28,5 @@ type Props = {
 export function Portrait({ person, className, ...image }: Props) {
   const src = portraits.get(person.slug);
   if (!src) return <Monogram name={person.name} className={className} />;
-  return (
-    <PhotoFrame
-      photo={{ src, alt: `Portrait of ${person.name}` }}
-      className={className}
-      position="object-top"
-      {...image}
-    />
-  );
+  return <PhotoFrame photo={{ src, alt: `Portrait of ${person.name}` }} className={className} {...image} />;
 }

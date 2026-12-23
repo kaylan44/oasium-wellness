@@ -146,7 +146,7 @@ export default async function HomePage() {
                 <Portrait
                   person={person}
                   sizes="(min-width: 1024px) 25vw, 50vw"
-                  className="aspect-[4/5]"
+                  className="aspect-square"
                   zoom
                 />
                 <h3 className="mt-4 text-2xl">{person.name}</h3>
