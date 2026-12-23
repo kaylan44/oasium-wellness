@@ -28,6 +28,11 @@ Requires Node 22+, pnpm, the Supabase CLI and a hosted Supabase project. Docker 
 | `pnpm lint`, `pnpm typecheck`, `pnpm build` | Checks                                                                                        |
 | `pnpm format`                               | Formatting                                                                                    |
 
+## Contributing
+
+`main` only changes through pull requests. `pnpm install` turns on a Git hook that refuses direct pushes. See
+[CLAUDE.md](CLAUDE.md) for the workflow and the project rules.
+
 ## How it works
 
 - **Building needs the database:** catalogue pages are prerendered, so the Supabase variables must be set.
