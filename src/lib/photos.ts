@@ -9,6 +9,7 @@ import massageHands from "@/assets/photos/massage-hands.jpg";
 import massage from "@/assets/photos/massage.jpg";
 import meditation from "@/assets/photos/meditation.jpg";
 import movement from "@/assets/photos/movement.jpg";
+import palmShadows from "@/assets/photos/palm-shadows.jpg";
 import pilates from "@/assets/photos/pilates.jpg";
 import sunrise from "@/assets/photos/sunrise.jpg";
 import warrior from "@/assets/photos/warrior.jpg";
@@ -29,6 +30,7 @@ export const photos = {
   massage: { src: massage, alt: "Warm oil poured into an open palm" },
   meditation: { src: meditation, alt: "Seated person holding a brass singing bowl" },
   movement: { src: movement, alt: "Person stretching in downward dog on a wooden floor" },
+  "palm-shadows": { src: palmShadows, alt: "Palm leaf shadows across a warm clay wall" },
   pilates: { src: pilates, alt: "Person in a deep back stretch in a timber studio" },
   sunrise: { src: sunrise, alt: "Person meditating on a wooden deck in low golden light" },
   yoga: { src: yoga, alt: "Seated twist on a yoga mat in a bright room" },

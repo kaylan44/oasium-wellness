@@ -1,7 +1,7 @@
 # Photo credits
 
 The photographs in `src/assets/photos` come from Unsplash and are used under the [Unsplash License](https://unsplash.com/license), which
-allows free use and modification. They were color-graded to match the palette. People shown are not affiliated with
+allows free use and modification. All but `palm-shadows.jpg` were color-graded to match the palette. People shown are not affiliated with
 the project and are never presented as members of the fictional team.
 
 The six team portraits in `src/assets/team` were supplied by the project owner, for the fictional profiles.
@@ -22,3 +22,4 @@ The six team portraits in `src/assets/team` were supplied by the project owner, 
 | `core.jpg` | https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b |
 | `balance.jpg` | https://images.unsplash.com/photo-1599447421416-3414500d18a5 |
 | `group.jpg` | https://images.unsplash.com/photo-1518611012118-696072aa579a |
+| `palm-shadows.jpg` | https://images.unsplash.com/photo-1564132254865-639bfec4c5bf |

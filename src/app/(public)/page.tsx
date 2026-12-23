@@ -38,8 +38,7 @@ export default async function HomePage() {
     <>
       <section className="on-dark bg-espresso text-cream relative isolate">
         <PhotoFrame
-          photo={photos.sunrise}
-          position="object-[50%_18%]"
+          photo={photos["palm-shadows"]}
           sizes="100vw"
           preload
           className="!absolute inset-0 -z-10"
