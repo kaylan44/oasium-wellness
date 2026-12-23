@@ -65,7 +65,7 @@ it("erases visitor data on reset", async () => {
     (select count(*)::int from rate_limit_events) as events`,
   );
   expect(row).toEqual({ visitors: 0, events: 0 });
-});
+}, 60_000); // Rebuilds the whole demo.
 
 it("gives public roles no access to any table or function", async () => {
   const row = await one<{ tables: number; no_rls: number; functions: number }>(
